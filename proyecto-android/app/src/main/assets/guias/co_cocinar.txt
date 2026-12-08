@@ -1,0 +1,10 @@
+# Cocinar con seguridad en crisis
+@cat: Comida
+@tags: cocinar, estufa, camping, humo, monoxido, higiene
+@urgent: false
+1. Cocina fuera o en un lugar muy ventilado; nunca brasas ni camping gas en habitaciones cerradas.
+2. Mantén extintor o agua y arena cerca; aparta niños y mascotas.
+3. Higiene: lava manos y utensilios; separa crudos y cocinados.
+4. Cocina la carne por completo; recalienta restos a más de 70 °C.
+5. Ahorra combustible: tapa en las ollas, cortar los alimentos pequeños, cocina asistida con termos (cocción retenida).
+6. Almacena el combustible fuera de la vivienda.
