@@ -1,0 +1,15 @@
+# Golpe de calor y agotamiento por calor
+@cat: Primeros auxilios
+@tags: calor, golpe de calor, insolacion, deshidratacion, fiebre
+@urgent: true
+## Agotamiento por calor
+Sudor intenso, debilidad, mareo, náuseas, piel fría y pegajosa. Descanso a la sombra, ropa suelta, beber agua con sales poco a poco.
+## Golpe de calor (emergencia)
+Temperatura muy alta (más de 40 °C), piel caliente, confusión, desmayo o convulsiones.
+1. Llama al 112.
+2. Llévala a la sombra o a un sitio fresco.
+3. Quita ropa y enfría ya: agua fría sobre la piel con ventilación, paños mojados, hielo en cuello, axilas e ingles. Si es posible, inmersión en agua fría.
+4. Si está consciente, sorbos de agua. Si no, no le des nada por la boca.
+5. Sigue enfriando hasta que llegue ayuda.
+## Prevención
+Hidratarse antes de tener sed, evitar esfuerzo en las horas centrales, sombrero y ropa clara.
