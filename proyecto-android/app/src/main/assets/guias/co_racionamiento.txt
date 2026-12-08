@@ -1,0 +1,12 @@
+# Racionamiento y planificación de comida
+@cat: Comida
+@tags: racionamiento, calorias, comida, plan, autonomia
+@urgent: false
+1. Calcula: personas × días × 2000 kcal (adulto). Usa la pestaña Autonomía de Recursos.
+2. Agua primero: sin agua la comida seca es peor.
+3. Prioriza alimentos que no necesiten mucha agua para cocinarse si ésta escasea.
+4. Reparte en 2 o 3 tomas; incluye grasas y proteínas para la saciedad.
+5. Niños, embarazadas y enfermos no deben racionarse al mismo nivel.
+6. Una ración inferior a 1200-1500 kcal no es sostenible durante semanas: busca ampliar recursos.
+7. Vitaminas: fruta o verduras secas, legumbres germinadas, multivitamínicos.
+8. Registra consumo en la bitácora y revisa semanalmente.
