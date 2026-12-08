@@ -1,0 +1,13 @@
+# Encontrar agua
+@cat: Agua
+@tags: agua, arroyo, manantial, rocio, nieve, sed
+@urgent: false
+1. Fuentes mejores: manantiales y arroyos de montaña aguas arriba de asentamientos y ganado.
+2. En terreno seco, busca vaguadas, vegetación verde, rastros de animales y aves al amanecer y atardecer.
+3. Rocío: pasa un paño por la hierba al amanecer y escúrrelo.
+4. Lluvia: capta con lonas y recipientes (ver captación).
+5. Nieve y hielo: derrítelos y hiérvelos; comerlos directamente enfría el cuerpo.
+6. Cualquier agua natural debe tratarse.
+7. Cada persona necesita al menos 3 litros al día entre bebida y cocinado; más con calor o esfuerzo.
+## Mitos
+No bebas agua de mar, orina ni alcohol. Los alambiques solares producen muy poca agua.
