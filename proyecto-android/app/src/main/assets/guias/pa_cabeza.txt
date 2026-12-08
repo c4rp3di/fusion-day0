@@ -1,0 +1,12 @@
+# Golpe en la cabeza (traumatismo craneal)
+@cat: Primeros auxilios
+@tags: cabeza, golpe, conmocion, vomito, mareo, caida
+@urgent: false
+## Llama al 112 si
+Pierde el conocimiento, vómitos repetidos, convulsión, dolor de cabeza intenso, confusión, somnolencia, debilidad, pupilas distintas, o sale líquido claro o sangre por nariz u oídos.
+## Observación
+1. Reposo y frío local en el chichón.
+2. Alguien debe vigilar durante 24 horas.
+3. Despiértale cada pocas horas la primera noche y comprueba que responde con normalidad.
+4. Analgesia habitual si hace falta; evita alcohol.
+5. Si sospechas lesión de cuello, no muevas la cabeza.
