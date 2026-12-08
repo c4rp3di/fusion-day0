@@ -1,0 +1,16 @@
+# Heridas, limpieza e infección
+@cat: Primeros auxilios
+@tags: herida, infeccion, corte, limpiar, antiseptico, tetanos
+@urgent: false
+## Limpieza
+1. Lávate las manos o usa guantes.
+2. Controla el sangrado con presión.
+3. Lava con agua potable abundante durante varios minutos y elimina restos con pinzas limpias.
+4. Antiséptico en la piel alrededor; evita meterlo muy dentro de la herida.
+5. Cubre con apósito limpio y cámbialo a diario o si se moja.
+## Cierre
+Las heridas sucias o de más de 6 horas no se suelen cerrar. Las limpias pueden aproximarse con tiras adhesivas.
+## Señales de infección
+Enrojecimiento que se extiende, calor, hinchazón, pus, mal olor, rayas rojas hacia el corazón o fiebre. Requieren atención médica.
+## Tétanos
+Comprueba tu vacunación: se recomienda refuerzo cada 10 años.
