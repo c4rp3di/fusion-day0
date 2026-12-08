@@ -1,0 +1,15 @@
+# Quemaduras
+@cat: Primeros auxilios
+@tags: quemadura, fuego, escaldadura, calor, químico
+@urgent: false
+## Pasos
+1. Aleja a la persona de la fuente. Si arde la ropa: parar, tirarse al suelo y rodar, o apagar con manta.
+2. Enfría la quemadura con agua corriente fresca (no helada) durante 20 minutos.
+3. Quita anillos, relojes y ropa que no esté pegada antes de que se hinche.
+4. Cubre con film transparente de cocina o gasa limpia no adherente, sin apretar.
+5. No uses hielo, mantequilla, pasta de dientes ni aceite. No revientes ampollas.
+6. Analgesia habitual y bebidas si está consciente.
+## Busca ayuda médica si
+Es mayor que la palma de la mano de la víctima, afecta cara, manos, pies, genitales o articulaciones, es profunda (blanca, negra o sin dolor), eléctrica o química, o afecta a un niño o anciano.
+## Químicas
+Retira el producto en seco con un paño y lava con agua abundante al menos 20 minutos.
