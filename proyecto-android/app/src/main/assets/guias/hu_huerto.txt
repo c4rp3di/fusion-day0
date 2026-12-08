@@ -1,0 +1,13 @@
+# Huerto de supervivencia
+@cat: Huerto
+@tags: huerto, cultivo, semillas, patata, compost, siembra
+@urgent: false
+1. Sitio con 6 horas de sol y acceso a agua; protege del viento.
+2. Suelo: compost, restos vegetales, estiércol bien curado.
+3. Cultivos clave por calorías y almacenaje: patata, legumbres, maíz, calabaza, cebolla y ajo. Hortalizas de hoja para vitaminas.
+4. Siembras escalonadas cada 2 semanas para cosechas continuas.
+5. Rotación de cultivos cada año para evitar plagas y agotamiento.
+6. Semillas: elige variedades no híbridas, y guárdalas secas, frescas y oscuras.
+7. Riego por la mañana, acolchado para conservar humedad.
+8. Plagas: asociación de cultivos, vigilancia diaria y control manual.
+9. Reserva espacio de 200 a 400 m² por persona si buscas buena parte de las calorías.
