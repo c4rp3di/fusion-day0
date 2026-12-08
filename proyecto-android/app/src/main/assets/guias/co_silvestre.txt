@@ -1,0 +1,11 @@
+# Alimentos silvestres: precauciones
+@cat: Comida
+@tags: plantas, setas, caza, pesca, comestible, silvestre, veneno
+@urgent: false
+1. No comas ninguna planta o seta que no puedas identificar con 100 % de certeza. Existen sosias mortales (cicuta, amanitas).
+2. Las setas son el mayor riesgo: en una emergencia, evítalas.
+3. Prefiere lo conocido: bellotas lixiviadas, diente de león, ortiga cocida, bayas que reconozcas con seguridad.
+4. Pesca y recolección de moluscos: cocina bien; evita mariscos en mareas rojas.
+5. Insectos como saltamontes y gusanos, bien cocinados, son proteína (evita los de colores vivos y los que huelen mal).
+6. Cocina siempre la caza y la pesca.
+7. La identificación automática por cámara es solo una pista, nunca una garantía.
