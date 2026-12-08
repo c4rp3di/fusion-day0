@@ -1,0 +1,11 @@
+# Orientarse sin brújula
+@cat: Orientación
+@tags: orientacion, norte, sol, estrellas, sombra, brujula
+@urgent: false
+1. Palo y sombra: clava un palo vertical, marca la punta de su sombra, espera 15 minutos y marca de nuevo. La línea entre marcas va de oeste (primera) a este.
+2. El sol sale aproximadamente por el este y se pone por el oeste. Al mediodía solar apunta al sur en el hemisferio norte y al norte en el sur.
+3. Reloj analógico en el hemisferio norte: apunta la aguja horaria al sol; el sur está a mitad de camino entre la aguja y las 12.
+4. Noche, hemisferio norte: la Estrella Polar está en la prolongación de las dos estrellas del borde del carro de la Osa Mayor, 5 veces su distancia.
+5. Noche, hemisferio sur: prolonga 4,5 veces el eje largo de la Cruz del Sur para hallar el polo sur celeste.
+6. Pistas de apoyo: musgo y vientos dominantes no son fiables; úsalos solo si coinciden.
+7. Day0 usa el sensor magnético con corrección de declinación; calibra en un 8 lejos de metales.
