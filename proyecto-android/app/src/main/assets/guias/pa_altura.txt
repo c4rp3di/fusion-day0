@@ -1,0 +1,11 @@
+# Mal de altura
+@cat: Primeros auxilios
+@tags: altura, mal de montana, edema, cefalea, montana, aclimatacion
+@urgent: false
+Aparece normalmente por encima de 2500 m: dolor de cabeza, náuseas, insomnio, mareo.
+1. Deja de subir y descansa; hidratación.
+2. Si empeora, desciende: bajar unos 500 a 1000 m es el mejor tratamiento.
+## Emergencia: descender de inmediato y buscar ayuda
+Dificultad para respirar en reposo, tos con espuma (edema pulmonar), confusión, falta de coordinación o somnolencia (edema cerebral).
+## Prevención
+Ascenso gradual (no más de 300-500 m de desnivel de dormida al día por encima de 3000 m), hidratación y descanso.
