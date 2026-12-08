@@ -1,0 +1,14 @@
+# Picaduras: abejas, escorpiones, garrapatas
+@cat: Primeros auxilios
+@tags: picadura, abeja, avispa, escorpion, garrapata, arana
+@urgent: false
+## Abejas y avispas
+1. Retira el aguijón raspando con una tarjeta, sin apretar.
+2. Lava y aplica frío.
+3. Vigila signos de alergia grave (ver anafilaxia).
+## Escorpiones y arañas
+Lava, frío local, reposo y analgesia habitual. Acude a un centro médico si hay dolor intenso, síntomas generales o es un niño.
+## Garrapatas
+1. Con pinzas finas, agarra la garrapata lo más cerca de la piel y tira recto, sin girar ni aplastar.
+2. Desinfecta. No uses aceite, fuego ni alcohol antes.
+3. Vigila 4 semanas: si aparece mancha roja que se expande, fiebre o malestar, consulta.
