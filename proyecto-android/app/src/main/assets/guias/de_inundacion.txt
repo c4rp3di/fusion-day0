@@ -1,0 +1,10 @@
+# Inundación
+@cat: Desastres
+@tags: inundacion, riada, crecida, agua, temporal
+@urgent: true
+1. Sube a un lugar alto con antelación si hay aviso. No esperes a que suba el agua.
+2. Nunca cruces zonas inundadas a pie o en coche: 30 cm de agua en movimiento arrastran un coche, 15 cm a una persona.
+3. Desconecta electricidad y gas si es seguro; no toques aparatos mojados.
+4. Lleva documentos, medicación, agua, linterna y móvil en bolsa estanca.
+5. Tras la inundación: considera el agua de la red no potable hasta que se indique, desinfecta superficies y evita contacto con aguas residuales.
+6. Cuidado con serpientes y animales desplazados, y con estructuras debilitadas.
