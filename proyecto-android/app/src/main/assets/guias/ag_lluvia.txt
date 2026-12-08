@@ -1,0 +1,11 @@
+# Captar y almacenar agua de lluvia
+@cat: Agua
+@tags: lluvia, deposito, almacenar, cisterna, tejado, agua
+@urgent: false
+1. Superficie: lona, plástico limpio o canalón de tejado (evita tejados de amianto, plomo o con alquitrán).
+2. Desvía los primeros minutos de lluvia: arrastran polvo y excrementos.
+3. Filtra con tela y almacena en recipientes de uso alimentario, cerrados y a la sombra.
+4. Etiqueta con fecha y rota cada 6 meses.
+5. Trata el agua antes de beber (hervir o cloro).
+6. Reserva doméstica: bañera limpia, depósito del calentador, cisternas cerradas.
+7. Objetivo de reserva: 3 litros por persona y día, 14 días como mínimo (más en crisis prolongadas).
