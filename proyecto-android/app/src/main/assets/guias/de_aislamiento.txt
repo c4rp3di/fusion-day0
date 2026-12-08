@@ -1,0 +1,11 @@
+# Enfermedad infecciosa y aislamiento
+@cat: Desastres
+@tags: pandemia, epidemia, virus, aislamiento, mascarilla, cuarentena, infeccion
+@urgent: false
+1. Aísla al enfermo en una habitación con ventilación y baño aparte si es posible.
+2. Mascarillas FFP2 para el cuidador, lavado de manos frecuente y superficies desinfectadas.
+3. Hidratación, descanso y control de síntomas; vigila fiebre alta, dificultad respiratoria y confusión.
+4. Reserva de medicación habitual, termómetro, suero oral, mascarillas.
+5. Residuos del enfermo en bolsa doble y cerrada.
+6. Ventilación cruzada breve y frecuente.
+7. Consulta con servicios sanitarios cuando haya señales de alarma.
