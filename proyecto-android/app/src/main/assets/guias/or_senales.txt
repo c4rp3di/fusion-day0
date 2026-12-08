@@ -1,0 +1,12 @@
+# Señales de socorro
+@cat: Orientación
+@tags: senales, socorro, silbato, espejo, fuego, helicoptero, rescate
+@urgent: false
+1. Regla de tres: tres silbidos, tres destellos o tres fuegos, pausa de un minuto y repetir.
+2. Espejo o superficie reflectante: barre el horizonte, apuntando al avión o al helicóptero.
+3. Colores vivos extendidos en un claro; letra V grande (3 m o más) en el suelo significa necesito ayuda.
+4. Fuego: de noche llama, de día humo (añade hojas verdes).
+5. Linterna: SOS en Morse (tres cortos, tres largos, tres cortos).
+6. Teléfono: el 112 funciona con cualquier red disponible. Un SMS necesita menos cobertura que una llamada. Comparte tu ubicación.
+7. Ante helicóptero: de pie, brazos en V, sin objetos sueltos; no te acerques hasta que aterrice y te indiquen.
+8. Facilita siempre: quién eres, dónde estás, qué ha pasado, cuántos sois y qué necesitáis.
