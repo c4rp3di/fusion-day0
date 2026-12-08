@@ -1,0 +1,11 @@
+# Ictus (ACV): señales de alarma
+@cat: Primeros auxilios
+@tags: ictus, acv, cerebro, paralisis, habla, derrame
+@urgent: true
+Regla BE-FAST: equilibrio, ojos, cara caída, brazo débil, habla confusa, tiempo.
+1. Pídele sonreír, levantar ambos brazos y decir una frase.
+2. Si hay cualquier anomalía: llama al 112 ya, aunque mejore.
+3. Anota la hora en que estaba bien por última vez.
+4. Siéntala o acuéstala cómoda. No des comida, bebida ni medicación.
+5. Si pierde el conocimiento y no respira, RCP.
+El tiempo es cerebro: el tratamiento depende de las primeras horas.
