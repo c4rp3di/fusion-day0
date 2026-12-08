@@ -1,0 +1,11 @@
+# Saneamiento: letrina e higiene
+@cat: Saneamiento
+@tags: letrina, higiene, bano, heces, manos, residuos, cloaca
+@urgent: false
+1. Sin agua corriente, una letrina de hoyo a más de 30 m de cualquier fuente de agua y aguas arriba de tu campamento.
+2. Hoyo de 30 cm de profundidad, tapa con tierra tras cada uso; cubo con bolsa y cal o serrín en casa.
+3. Lava manos con jabón 20 segundos tras el baño y antes de comer o cocinar. Gel hidroalcohólico si no hay agua.
+4. Residuos: separa basura orgánica, entierra o compostea lejos del agua; incinera lo sanitario si es seguro.
+5. Menstruación: bolsas y recipientes cerrados; no tires productos en la letrina.
+6. Platos y utensilios: lava con agua caliente y jabón y deja secar al aire.
+7. Plagas: mantén tapados los alimentos y la basura.
