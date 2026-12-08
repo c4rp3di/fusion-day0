@@ -1,0 +1,11 @@
+# Convulsiones
+@cat: Primeros auxilios
+@tags: convulsion, epilepsia, ataque, espasmos
+@urgent: false
+1. Aparta objetos peligrosos y protege la cabeza con algo blando.
+2. No sujetes a la persona ni metas nada en su boca.
+3. Cronometra la duración.
+4. Al terminar, colócala de lado en posición lateral de seguridad y vigila la respiración.
+5. Habla con calma; puede estar confusa un rato.
+## Llama al 112 si
+Dura más de 5 minutos, se repite, es la primera vez, hay lesión, embarazo, diabetes, o no recupera la consciencia.
