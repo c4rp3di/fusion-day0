@@ -1,0 +1,12 @@
+# Ahogamiento y rescate en agua
+@cat: Primeros auxilios
+@tags: ahogamiento, agua, rio, mar, sumersion, rescate
+@urgent: true
+## Pasos
+1. No te metas en el agua si no sabes: alcanza con una rama o toalla, o lanza una cuerda o flotador.
+2. Sácalo y llama al 112.
+3. Si no respira: 5 insuflaciones de rescate primero (aquí la falta de oxígeno es la causa) y luego 30 compresiones y 2 insuflaciones.
+4. Usa el DEA tras secar el pecho.
+5. Aunque se recupere, debe ser evaluado en hospital.
+6. Si vomita, ponlo de lado y limpia la boca.
+7. Vigila hipotermia: abriga y retira la ropa mojada.
