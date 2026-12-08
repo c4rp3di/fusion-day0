@@ -1,0 +1,13 @@
+# Apagón prolongado: primeros días
+@cat: Desastres
+@tags: apagon, electricidad, corte, luz, crisis, nevera
+@urgent: false
+1. Comprueba si es solo tu casa o la zona. Informa a vecinos vulnerables.
+2. Luz: linternas y lámparas con pilas; evita velas sin vigilancia.
+3. Información: radio a pilas o manivela y teléfono con modo ahorro.
+4. Neveras cerradas; consume antes lo más perecedero.
+5. Agua: puede faltar presión; llena recipientes ahora.
+6. Calefacción/ventilación segura; nada de brasas dentro.
+7. Mantén efectivo, combustible del coche a medias, y medicación.
+8. Prepara comunicación sin red: malla Day0, radio, puntos de encuentro.
+9. Reduce el uso de móvil: modo Crisis de Day0.
