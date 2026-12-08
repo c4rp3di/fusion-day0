@@ -1,0 +1,13 @@
+# Construir un refugio
+@cat: Refugio y fuego
+@tags: refugio, vivac, lona, abrigo, noche, tienda
+@urgent: false
+Prioriza refugio antes que comida: el frío y la humedad matan antes.
+1. Ubicación: protegida del viento, no en vaguadas (aire frío) ni cauces secos (crecidas), lejos de árboles con ramas muertas.
+2. Aísla del suelo con una capa gruesa de hojas, ramas de pino o mochilas: pierdes más calor por el suelo.
+3. Tamaño pequeño: cuanto menos aire que calentar, mejor.
+4. Lona en pendiente (a una agua) o triangular, con el lado cerrado contra el viento.
+5. Estructura de ramas apoyadas en un tronco o cuerda, cubierta con ramas, hojas y tierra.
+6. Manta térmica y bolsas de basura grandes como impermeable de emergencia.
+7. Con nieve: cueva de nieve o trinchera con techo, con respiradero.
+8. Señala tu posición y deja un respiradero si haces fuego dentro.
