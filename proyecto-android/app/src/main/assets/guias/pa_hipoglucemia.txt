@@ -1,0 +1,8 @@
+# Hipoglucemia (azúcar baja)
+@cat: Primeros auxilios
+@tags: diabetes, azucar, hipoglucemia, glucosa, mareo
+@urgent: false
+Signos: temblor, sudor frío, hambre, confusión, irritabilidad, en diabéticos tratados con insulina o pastillas.
+1. Si está consciente: 15 a 20 g de azúcar rápida, por ejemplo 150 ml de zumo, tres cucharaditas de azúcar o pastillas de glucosa.
+2. Espera 15 minutos y repite si no mejora. Después, algo de comida con hidratos.
+3. Si pierde el conocimiento: no des nada por la boca, posición lateral de seguridad y llama al 112. Glucagón si hay y sabes usarlo.
