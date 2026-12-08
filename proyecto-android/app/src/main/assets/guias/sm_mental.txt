@@ -1,0 +1,12 @@
+# Salud mental en crisis prolongadas
+@cat: Salud mental
+@tags: estres, ansiedad, panico, miedo, sueno, rutina, mental, trauma
+@urgent: false
+1. Rutina diaria: horarios de sueño, comidas, tareas y descanso.
+2. Objetivos pequeños y alcanzables cada día; anota logros.
+3. Contacto social: habla con tu grupo; no te aísles.
+4. Respiración para el pánico: inspira 4 segundos, mantén 4, espira 4, mantén 4; repite 5 veces.
+5. Limita noticias a 2 momentos al día.
+6. Movimiento suave, luz natural y sueño: son tus mejores aliados.
+7. Niños: explica con verdad y sencillez, mantén rutinas y juegos.
+8. Busca ayuda profesional si hay desesperanza, pensamientos de hacerte daño, o no puedes funcionar. Si estás en peligro, llama al 112 o a la línea de ayuda de tu país.
