@@ -1,0 +1,11 @@
+# Seguridad del refugio y de la comunidad
+@cat: Comunidad
+@tags: seguridad, refugio, vecinos, trueque, comunidad, turnos, vigilancia
+@urgent: false
+1. Más personas son más seguras: organiza vecinos con habilidades complementarias (salud, agua, cocina, técnico).
+2. Turnos de vigilancia y descanso, con señales acordadas.
+3. Iluminación y cerraduras razonables; no anuncies tus reservas.
+4. Evita conflictos: reglas claras de reparto y toma de decisiones.
+5. Trueque: sal, cerillas, jabón, pilas, medicinas básicas, habilidades.
+6. Registro de recursos y necesidades de la comunidad.
+7. Con extraños: precaución, comunica en grupo y sin exponer información privada.
