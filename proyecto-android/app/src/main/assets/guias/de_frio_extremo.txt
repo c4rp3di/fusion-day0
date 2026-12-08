@@ -1,0 +1,11 @@
+# Ola de frío y nevada en casa
+@cat: Desastres
+@tags: frio, nevada, invierno, helada, temporal, aislamiento
+@urgent: false
+1. Almacena agua, comida y combustible para varios días.
+2. Reduce la zona calefactada, y aísla ventanas con mantas.
+3. Ropa por capas y evita la humedad.
+4. Protege tuberías y abre grifos con un hilo.
+5. Cuidado con monóxido de carbono con cualquier calefacción improvisada.
+6. Vigila a ancianos y niños: signos de hipotermia.
+7. Si sales: avisa, lleva abrigo extra y comida, y no conduzcas sin necesidad.
