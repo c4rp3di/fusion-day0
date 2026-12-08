@@ -1,0 +1,10 @@
+# Diarrea y vómitos
+@cat: Primeros auxilios
+@tags: diarrea, vomito, gastroenteritis, agua contaminada
+@urgent: false
+1. Rehidratación oral con sorbos frecuentes (ver suero casero).
+2. Reintroduce alimentos suaves en cuanto se tolere: arroz, plátano, patata cocida.
+3. Higiene estricta: lavado de manos con jabón y agua segura, utensilios aparte.
+4. Evita agua dudosa: hierve o desinfecta.
+## Consulta médica si
+Hay sangre, fiebre alta, más de 3 días, signos de deshidratación, o afecta a bebés, ancianos o embarazadas.
