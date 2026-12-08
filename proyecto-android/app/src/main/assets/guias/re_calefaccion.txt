@@ -1,0 +1,11 @@
+# Calefacción segura en el hogar sin suministros
+@cat: Refugio y fuego
+@tags: calefaccion, frio, apagon, estufa, monoxido, invierno
+@urgent: true
+1. Reduce la zona habitable: una habitación pequeña y cerrada, con puertas y ventanas aislados con mantas.
+2. Capas de ropa, gorro, calcetines de lana, sacos de dormir y colchones en el suelo.
+3. Bebidas y comida calientes, movimiento suave.
+4. Nunca uses brasas, barbacoas, hornillos de camping ni generadores dentro: riesgo de monóxido de carbono.
+5. Estufas de leña o gas aprobadas: con chimenea, ventilación y detector de CO.
+6. Vigila a ancianos, bebés y personas solas: la hipotermia aparece en casa.
+7. Protege tuberías de la helada: deja un hilo de agua o vacíalas.
