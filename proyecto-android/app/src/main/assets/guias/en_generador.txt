@@ -1,0 +1,10 @@
+# Generadores: seguridad
+@cat: Energía
+@tags: generador, gasolina, monoxido, combustible, electricidad
+@urgent: true
+1. Úsalo siempre al aire libre, a más de 6 metros de puertas, ventanas y respiraderos, y bajo cubierta ventilada.
+2. Nunca en garajes, sótanos ni terrazas cerradas.
+3. Apágalo y espera a que se enfríe antes de repostar.
+4. Guarda combustible en bidones homologados, lejos de la vivienda.
+5. Cables adecuados y aislados; no conectes a la instalación de casa sin un conmutador homologado.
+6. Detector de monóxido de carbono en las estancias.
