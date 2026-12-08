@@ -1,0 +1,16 @@
+# Fracturas e inmovilización
+@cat: Primeros auxilios
+@tags: fractura, hueso, inmovilizar, férula, luxación
+@urgent: false
+Sospecha fractura si hay dolor intenso, deformidad, hinchazón, no puede apoyar o mover la zona.
+## Pasos
+1. No muevas a la persona si sospechas lesión de cabeza, cuello o columna, salvo peligro inmediato.
+2. Controla antes cualquier hemorragia.
+3. Inmoviliza en la posición en que está, incluyendo la articulación por encima y por debajo. Usa ramas, revistas enrolladas o una mochila como férula.
+4. Acolcha y sujeta con vendas o tela, sin cortar la circulación.
+5. Comprueba cada rato color, temperatura, sensibilidad y movimiento de los dedos.
+6. Frío envuelto en tela 20 minutos para el dolor y la hinchazón. Eleva si puedes.
+7. Fractura abierta (hueso visible): cubre con apósito limpio sin empujar el hueso.
+8. Brazo: cabestrillo. Pierna: ata la pierna sana a la lesionada como férula.
+## Evacuación
+Una fractura de fémur, pelvis, columna o abierta requiere evacuación urgente.
