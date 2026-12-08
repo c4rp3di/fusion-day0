@@ -1,0 +1,12 @@
+# Reacción alérgica grave (anafilaxia)
+@cat: Primeros auxilios
+@tags: alergia, anafilaxia, adrenalina, picadura, hinchazon, urticaria
+@urgent: true
+Signos: ronchas, hinchazón de labios, cara o lengua, dificultad para respirar, silbidos, mareo, vómitos tras picadura, comida o medicamento.
+## Pasos
+1. Llama al 112.
+2. Si tiene autoinyector de adrenalina, ponlo ya en la cara externa del muslo, incluso sobre la ropa, y mantenlo unos 3 segundos o lo que indique el prospecto.
+3. Túmbala con las piernas elevadas; si le cuesta respirar, déjala sentada.
+4. Si no mejora en 5 a 15 minutos y tienes otra dosis, repite.
+5. Aunque mejore, debe ir al hospital: puede reaparecer.
+6. Si se para, RCP.
