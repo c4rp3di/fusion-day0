@@ -1,0 +1,12 @@
+# Evacuación: cuándo y cómo
+@cat: Desastres
+@tags: evacuacion, huir, mochila, ruta, coche, salir
+@urgent: false
+1. Evacúa pronto ante riesgo claro: incendio, inundación, gas, derrumbe, orden oficial.
+2. Mochila de 72 h lista: agua, comida, botiquín, linterna, powerbank, documentos, medicación, ropa de abrigo, dinero.
+3. Decide con antelación dos rutas y dos puntos de encuentro (uno cerca, otro lejos).
+4. Deja nota de tu destino y avisa a un contacto exterior.
+5. Coche con más de medio depósito; lleva mapa en papel.
+6. Cierra gas, agua y electricidad si es seguro; cierra puertas.
+7. Mascotas: transportín, comida, documentación.
+8. Evita rutas inundables y puentes; sigue las instrucciones de las autoridades.
