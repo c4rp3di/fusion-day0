@@ -1,0 +1,15 @@
+# Purificar agua
+@cat: Agua
+@tags: agua, potable, hervir, lejia, filtro, purificar, desinfectar
+@urgent: false
+Regla: primero aclarar, luego desinfectar. Si dudas, hierve.
+## Pasos
+1. Deja reposar el agua turbia y fíltrala con una tela doblada o un filtro de café.
+2. Hervir: 1 minuto a ebullición (3 minutos por encima de 2000 m). Deja enfriar tapada.
+3. Cloro: lejía sin perfume ni aditivos (5-6 %), 2 gotas por litro (4 si está turbia o fría). Mezclar y esperar 30 minutos. Debe quedar un ligero olor a cloro.
+4. Pastillas potabilizadoras: sigue el prospecto.
+5. Filtros de 0,1-0,2 micras retiran bacterias y protozoos, pero no virus: combina con cloro o hervido si hay riesgo.
+6. SODIS: botellas PET transparentes llenas, 6 horas al sol (2 días si está nublado), solo si el agua es poco turbia.
+7. Guarda el agua tratada en recipientes limpios y tapados.
+## Cuidado
+Cryptosporidium resiste el cloro: filtra o hierve. No bebas agua de mar ni orina.
