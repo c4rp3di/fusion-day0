@@ -1,0 +1,12 @@
+# Shock (estado de choque)
+@cat: Primeros auxilios
+@tags: shock, choque, palido, sudor, pulso rapido, hemorragia
+@urgent: true
+Signos: palidez, piel fría y sudorosa, pulso rápido y débil, respiración rápida, confusión, sed.
+## Pasos
+1. Llama al 112.
+2. Controla hemorragias graves.
+3. Túmbala y eleva las piernas unos 30 cm si no hay lesión en cabeza, cuello, columna ni fractura de pelvis o piernas.
+4. Abrígala para evitar que se enfríe.
+5. No le des comida ni bebida.
+6. Vigila respiración y consciencia; si deja de respirar, empieza RCP.
