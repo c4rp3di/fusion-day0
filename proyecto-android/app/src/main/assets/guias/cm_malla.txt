@@ -1,0 +1,11 @@
+# Malla de emergencia Day0 (BLE, LAN, LoRa)
+@cat: Comunicaciones
+@tags: malla, mesh, bluetooth, lora, meshtastic, sos, red
+@urgent: false
+1. BLE: cada móvil con Day0 publica y escucha mensajes cortos de 24 bytes (SOS, posición, códigos rápidos). Alcance típico 30 a 100 m al aire libre.
+2. Reenvío: los SOS y mensajes se retransmiten hasta 5 saltos, así que un grupo de móviles forma una cadena.
+3. LAN: si estáis en la misma red Wi-Fi, hotspot o grupo Wi-Fi Direct, los mensajes completos viajan por UDP.
+4. LoRa: con un nodo Meshtastic conectado por TCP o Bluetooth, el alcance sube a kilómetros.
+5. Consejos: mantén la app abierta con la vigilancia activa, coloca el móvil en alto, y comprueba permisos de Bluetooth y ubicación.
+6. Privacidad: los mensajes de la malla no van cifrados de extremo a extremo en BLE/LAN; no envíes datos sensibles.
+7. Acuerda con tu grupo códigos rápidos y puntos de encuentro.
