@@ -1,0 +1,13 @@
+# Electrocución
+@cat: Primeros auxilios
+@tags: electrocucion, electricidad, descarga, rayo, cable
+@urgent: false
+1. No toques a la víctima mientras esté en contacto con la corriente.
+2. Corta la corriente en el cuadro eléctrico o desenchufa.
+3. Si no puedes, aparta el cable con un objeto seco no conductor (palo de madera, silla de plástico).
+4. Si es alta tensión, aléjate 10 metros y llama al 112.
+5. Comprueba respiración; RCP y DEA si hace falta.
+6. Cubre las quemaduras con apósito limpio.
+7. Toda persona electrocutada debe ser evaluada: puede haber daños internos.
+## Rayo
+La persona que ha recibido un rayo no conduce electricidad: atiende primero a quienes no respiran.
