@@ -1,0 +1,15 @@
+# RCP en niños y lactantes
+@cat: Primeros auxilios
+@tags: rcp, niño, bebé, lactante, parada, reanimación
+@urgent: true
+Niño: de 1 año a la pubertad. Lactante: menor de 1 año. En niños la causa suele ser falta de oxígeno, por eso las respiraciones son importantes.
+## Pasos
+1. Comprueba seguridad y respuesta. Si no responde, grita pidiendo ayuda.
+2. Abre la vía aérea con cabeza ligeramente atrás (en lactante, posición neutra) y comprueba la respiración hasta 10 segundos.
+3. Si no respira normal, da 5 insuflaciones de rescate iniciales (en lactante cubre boca y nariz con tu boca).
+4. Después, 30 compresiones y 2 insuflaciones, sin parar.
+5. Niño: una o dos manos en la mitad inferior del esternón, hundir aproximadamente un tercio del tórax (unos 5 cm).
+6. Lactante: dos dedos o los dos pulgares abrazando el tórax, hundir un tercio (unos 4 cm).
+7. Ritmo de 100 a 120 compresiones por minuto.
+8. Si estás solo, haz 1 minuto de RCP antes de ir a llamar al 112 (o llama con el altavoz sin dejar de reanimar).
+9. Usa el DEA en cuanto llegue; existen parches infantiles. Si no los hay, los de adulto sirven.
