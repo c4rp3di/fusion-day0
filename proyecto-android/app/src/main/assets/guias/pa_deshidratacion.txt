@@ -1,0 +1,13 @@
+# Deshidratación y rehidratación oral
+@cat: Primeros auxilios
+@tags: deshidratacion, suero, sales, sed, diarrea, vomito
+@urgent: false
+Signos: sed, boca seca, orina escasa y oscura, mareo, cansancio; en niños, llanto sin lágrimas y fontanela hundida.
+## Suero casero (OMS)
+1. 1 litro de agua potable (hervida y enfriada).
+2. 6 cucharaditas rasas de azúcar.
+3. Media cucharadita rasa de sal.
+4. Mezclar bien. Dar sorbos pequeños y frecuentes.
+Si hay sales de rehidratación oral comerciales, prepáralas según el envase.
+## Atención médica si
+Vómitos que no cesan, sangre en heces, somnolencia, no orina en 8 horas, o es un bebé.
