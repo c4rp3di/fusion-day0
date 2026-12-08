@@ -1,0 +1,11 @@
+# Congelación de extremidades
+@cat: Primeros auxilios
+@tags: congelacion, frio, dedos, nariz, pies
+@urgent: false
+1. Pasa a un lugar abrigado y quita ropa y joyas ajustadas.
+2. No frotes ni masajees.
+3. Recalienta solo si no hay riesgo de que vuelva a congelarse: en agua a 37-39 °C durante 30 minutos.
+4. Cubre con apósitos secos, estériles y flojos. Separa los dedos con gasas.
+5. Evita caminar sobre pies congelados si puedes.
+6. No uses fuego directo ni agua caliente: no sientes el calor y te quemarás.
+7. Acude a un centro médico.
