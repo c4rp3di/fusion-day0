@@ -1,0 +1,10 @@
+# Tormenta eléctrica
+@cat: Desastres
+@tags: tormenta, rayo, trueno, electrica, montana, relampago
+@urgent: false
+1. Cuenta segundos entre relámpago y trueno: cada 3 segundos son 1 km. Menos de 30 s: ponte a cubierto ya.
+2. Refúgiate en edificios cerrados o coche. En campo: aléjate de cimas, crestas, árboles aislados, agua y metal.
+3. Posición: agachado sobre los pies, juntos y con la cabeza baja, sobre aislante (mochila). No tumbado.
+4. En grupo: separaos unos 10 metros.
+5. Espera 30 minutos tras el último trueno para salir.
+6. Heridos por rayo: atiende primero a quienes no respiran (ver electrocución).
