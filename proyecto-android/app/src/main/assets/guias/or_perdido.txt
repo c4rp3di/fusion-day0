@@ -1,0 +1,17 @@
+# Estoy perdido: qué hacer (STOP)
+@cat: Orientación
+@tags: perdido, orientacion, monte, desorientado, stop, extraviado
+@urgent: true
+## STOP
+1. Stop: detente. No sigas andando sin rumbo.
+2. Think (piensa): ¿cuándo y por dónde dejaste de reconocer el camino? ¿Alguien sabe adónde ibas?
+3. Observe (observa): recursos, hora de luz, clima, agua, refugio, batería, cobertura.
+4. Plan: decide con calma.
+## Normalmente es mejor quedarse
+Si alguien sabe que estás fuera, quédate en un lugar visible, abierto y seguro. Te encontrarán antes.
+## Si decides moverte
+Marca tu camino, sigue un cauce de agua hacia abajo con cautela, evita cortados, no camines de noche.
+## Mientras tanto
+Haz señales (3 silbidos o destellos), mantén la batería (modo avión salvo para enviar SOS), abrígate, bebe y prepara refugio.
+## Con Day0
+Activa SOS; si hay GPS, la posición se difunde. Usa Navegación → Tracks → Volver por aquí para deshacer tu camino.
