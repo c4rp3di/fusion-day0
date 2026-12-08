@@ -1,0 +1,15 @@
+# Conservar alimentos sin electricidad
+@cat: Comida
+@tags: conservar, comida, nevera, congelador, secado, sal, apagon, conservas
+@urgent: false
+## Primeros días de un apagón
+1. Abre lo mínimo la nevera y el congelador. Un congelador lleno y cerrado mantiene la temperatura unas 24 a 48 horas.
+2. Consume primero lo más perecedero (carne, pescado, lácteos), luego lo congelado que se descongele, y por último latas y secos.
+3. Regla de 2 horas: lo perecedero fuera de frío más de 2 horas (1 hora con calor) se descarta.
+## Métodos de largo plazo
+4. Secado al sol o deshidratador: fruta, hierbas, carne en tiras finas.
+5. Salazón y curado: sal abundante en carne o pescado.
+6. Encurtidos en vinagre y fermentados (chucrut): seguros y fáciles.
+7. Conservas caseras de baja acidez (legumbres, carne) solo con olla a presión: riesgo de botulismo.
+8. Aceite, miel, azúcar, sal, arroz, legumbres y pasta duran años en recipientes cerrados y secos.
+Ante duda: ante latas hinchadas u olor extraño, deséchalas.
