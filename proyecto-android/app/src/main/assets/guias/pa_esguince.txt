@@ -1,0 +1,10 @@
+# Esguince y lesiones musculares
+@cat: Primeros auxilios
+@tags: esguince, tobillo, torcedura, distension
+@urgent: false
+1. Reposo: deja de usar la articulación.
+2. Frío envuelto en tela durante 20 minutos cada 2 a 3 horas durante las primeras 48 horas.
+3. Compresión con venda elástica sin cortar la circulación.
+4. Elevación por encima del corazón.
+5. Si no puede apoyar cuatro pasos, hay deformidad o dolor en el hueso al presionar, trátalo como fractura.
+6. En supervivencia: venda en ocho en el tobillo y bastón improvisado.
