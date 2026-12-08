@@ -1,0 +1,11 @@
+# Infarto de miocardio
+@cat: Primeros auxilios
+@tags: infarto, corazon, dolor pecho, angina
+@urgent: true
+Signos: presión u opresión en el pecho, dolor que se extiende a brazo, mandíbula o espalda, sudor frío, náuseas, falta de aire. En mujeres y diabéticos puede ser atípico.
+1. Llama al 112.
+2. Siéntala en posición cómoda, semisentada, y que descanse.
+3. Afloja la ropa.
+4. Si no es alérgica y no tiene contraindicación médica, puede masticar una aspirina de 150 a 300 mg.
+5. No la dejes sola ni la dejes caminar. Prepara el DEA.
+6. Si pierde el conocimiento y no respira: RCP.
