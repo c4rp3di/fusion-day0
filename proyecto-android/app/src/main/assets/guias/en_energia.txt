@@ -1,0 +1,12 @@
+# Gestión de energía sin red eléctrica
+@cat: Energía
+@tags: energia, bateria, solar, powerbank, cargar, apagon, litio
+@urgent: false
+1. Prioriza qué necesitas: comunicación, luz, información, linterna, salud.
+2. Modo avión salvo para enviar SOS o descargar datos; brillo mínimo y tema oscuro.
+3. Powerbank: mantenlos cargados al 50-80 % en almacenamiento y recarga cada 3-6 meses.
+4. Solar: orienta el panel hacia el sol, inclinado, sin sombras; panel de 20 W rinde unos 60 a 80 Wh en un día soleado.
+5. El coche (12 V) carga móviles con el motor en marcha, solo al aire libre.
+6. Baterías de litio: no las cargues congeladas ni las expongas al calor; no las perforar.
+7. Luz: linternas frontales con modo rojo; velas solo con vigilancia.
+8. Presupuesto de energía: lista dispositivos, Wh por día y comprueba con Calculadoras → Energía.
