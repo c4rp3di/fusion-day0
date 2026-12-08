@@ -1,0 +1,12 @@
+# Intoxicación por monóxido de carbono
+@cat: Primeros auxilios
+@tags: monoxido, co, estufa, generador, brasero, intoxicacion
+@urgent: true
+Causa: braseros, estufas, generadores y barbacoas en espacios cerrados. No se ve ni huele.
+Signos: dolor de cabeza, mareo, náuseas, somnolencia, confusión; varias personas a la vez.
+1. Saca a todos al aire libre y abre puertas y ventanas.
+2. Apaga la fuente si puedes hacerlo sin respirar el aire contaminado.
+3. Llama al 112, aunque se sientan mejor.
+4. Vigila respiración; RCP si hace falta.
+## Prevención
+Detector de CO, ventilación, nunca generadores ni barbacoas dentro ni cerca de ventanas.
