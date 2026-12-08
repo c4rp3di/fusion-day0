@@ -1,0 +1,17 @@
+# RCP en adulto (reanimación)
+@cat: Primeros auxilios
+@tags: rcp, parada, corazón, reanimación, desfibrilador, compresiones
+@urgent: true
+Úsala si la persona no responde y no respira o solo boquea. No esperes a estar seguro: actuar es mejor que no hacer nada.
+## Pasos
+1. Comprueba que el lugar es seguro para ti y para la víctima.
+2. Sacude suavemente los hombros y pregunta en voz alta si está bien.
+3. Si no responde, grita pidiendo ayuda y llama al 112 con el altavoz activado. Pide que traigan un desfibrilador (DEA).
+4. Abre la vía aérea: cabeza atrás y barbilla arriba. Mira, escucha y siente la respiración durante un máximo de 10 segundos.
+5. Si no respira con normalidad, empieza compresiones: talón de la mano en el centro del pecho, otra mano encima, brazos rectos.
+6. Comprime fuerte y rápido: 5 a 6 centímetros de profundidad, 100 a 120 por minuto. Deja que el pecho vuelva a subir entre compresiones.
+7. Si sabes dar respiraciones: 30 compresiones y 2 insuflaciones de 1 segundo. Si no sabes o no quieres, haz solo compresiones sin parar.
+8. En cuanto llegue un DEA, enciéndelo y sigue sus instrucciones por voz. No toques a la víctima durante la descarga.
+9. No pares hasta que llegue ayuda, la persona se mueva o respire con normalidad, o estés agotado. Relevo cada 2 minutos si hay más personas.
+## Ritmo
+Day0 incluye un metrónomo de 110 por minuto en esta pantalla. Canciones de ritmo similar también sirven.
