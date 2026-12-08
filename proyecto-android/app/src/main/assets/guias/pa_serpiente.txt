@@ -1,0 +1,12 @@
+# Mordedura de serpiente
+@cat: Primeros auxilios
+@tags: serpiente, vibora, mordedura, veneno
+@urgent: false
+1. Aléjate de la serpiente. No intentes capturarla; recuerda su color y forma.
+2. Mantén a la persona tranquila y quieta; moverse acelera el veneno.
+3. Quita anillos, pulseras y ropa ajustada de la zona antes de que se hinche.
+4. Inmoviliza la extremidad con una férula, a la altura del corazón o ligeramente por debajo.
+5. Limpia suavemente con agua; cubre con un apósito limpio.
+6. Evacúa a un centro médico lo antes posible. Llama al 112.
+## No hagas
+Cortar, chupar, aplicar hielo, torniquete apretado, alcohol ni remedios caseros. En Australia se aplica vendaje de presión e inmovilización para ciertas especies; en otras regiones no.
