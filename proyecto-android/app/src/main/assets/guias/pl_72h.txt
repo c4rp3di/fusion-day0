@@ -1,0 +1,20 @@
+# Plan de 72 horas: primeras decisiones en una crisis
+@cat: Plan
+@tags: plan, crisis, 72 horas, primeras horas, prioridades, emergencia
+@urgent: false
+## Primeras 3 horas
+1. Seguridad personal y de los tuyos; primeros auxilios.
+2. Información: radio y fuentes oficiales.
+3. Comunicar a un contacto: estoy bien y mi plan.
+4. Activa el modo Crisis en Day0 si la batería es crítica.
+## Primer día
+5. Agua: llena recipientes, y calcula tu autonomía.
+6. Comida: consume perecedero primero.
+7. Refugio, temperatura y ropa adecuada.
+8. Mochila de emergencia lista junto a la puerta.
+## Días 2 y 3
+9. Contacto con vecinos, mapa de recursos y de riesgos.
+10. Saneamiento y turnos de tareas.
+11. Decide: quedarte o evacuar, según riesgo, recursos y órdenes oficiales.
+12. Anota en la bitácora de Day0: recursos, decisiones y salud.
+Pasa a modo Largo plazo si la situación se extiende más de una semana.
