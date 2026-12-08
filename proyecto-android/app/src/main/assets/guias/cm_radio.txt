@@ -1,0 +1,12 @@
+# Radio básica de emergencia
+@cat: Comunicaciones
+@tags: radio, pmr, walkie, mayday, frecuencia, emisora, am, fm
+@urgent: false
+1. Escucha primero: una radio AM/FM a pilas o manivela te informa de avisos oficiales.
+2. PMR446 (Europa): canales 1 a 16, sin licencia, alcance de 1 a 5 km (más en altura y sin obstáculos).
+3. Prueba en un canal y acuerda canal principal y alternativo con tu grupo.
+4. Habla corto y claro: quién llama, quién responde, mensaje, cambio.
+5. Socorro grave: «Mayday, mayday, mayday» + quién eres, dónde, qué ocurre, cuántos. Urgencia sin peligro de vida: «Pan-pan».
+6. Ahorra batería: apaga cuando no uses y lleva pilas de repuesto.
+7. Antena: mejor en alto y despejada.
+8. Respeta la normativa; en emergencia vital pide ayuda en cualquier canal.
