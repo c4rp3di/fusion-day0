@@ -1,0 +1,11 @@
+# Nudos básicos
+@cat: Habilidades
+@tags: nudos, cuerda, as de guia, ballestrinque, cuerda, amarre
+@urgent: false
+1. Nudo llano: une dos cuerdas del mismo grosor (derecha sobre izquierda, y luego izquierda sobre derecha). No lo uses para cargas críticas.
+2. As de guía: lazo que no se desliza; hace un ojal para rescate o atar a un árbol.
+3. Ballestrinque: asegura una cuerda a un poste o tronco; rápido y ajustable.
+4. Vuelta de braza (nudo de tensor): permite tensar lonas y tirantes.
+5. Nudo de pescador doble: une cuerdas finas o hilos.
+6. Siempre deja cabo suficiente tras el nudo y comprueba con carga progresiva.
+7. Practica ahora, con calma, antes de necesitarlos.
