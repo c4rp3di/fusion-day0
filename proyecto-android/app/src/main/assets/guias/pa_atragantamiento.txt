@@ -1,0 +1,16 @@
+# Atragantamiento (obstrucción de la vía aérea)
+@cat: Primeros auxilios
+@tags: atragantamiento, ahogo, heimlich, comida, asfixia
+@urgent: true
+## Si tose con fuerza
+Anímale a seguir tosiendo. No le golpees ni le des agua.
+## Si no puede toser, hablar o respirar (adulto y niño)
+1. Pide ayuda y llama al 112 si no se resuelve rápido.
+2. Inclínalo hacia delante y da hasta 5 golpes secos entre los omóplatos con el talón de la mano.
+3. Si no sale, 5 compresiones abdominales: detrás de la persona, puño sobre la boca del estómago, tirón hacia dentro y arriba.
+4. Alterna 5 golpes en la espalda y 5 compresiones abdominales hasta que expulse el objeto.
+5. Si pierde el conocimiento, túmbalo y empieza RCP.
+## Lactante (menor de 1 año)
+1. Boca abajo sobre tu antebrazo, cabeza más baja que el tronco: 5 golpes en la espalda.
+2. Boca arriba: 5 compresiones torácicas con dos dedos. No hagas compresiones abdominales en lactantes.
+3. Repite hasta que salga o pierda el conocimiento (entonces RCP).
