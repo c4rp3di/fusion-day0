@@ -1,0 +1,15 @@
+# Hipotermia
+@cat: Primeros auxilios
+@tags: hipotermia, frio, congelacion, temblor, mojado, montaña
+@urgent: true
+Sospecha hipotermia con temblores intensos, torpeza, confusión, habla arrastrada y apatía. Cuando dejan de temblar y se adormece es grave.
+## Pasos
+1. Sácala del viento y la humedad. Aíslala del suelo con mochila, ramas o esterilla.
+2. Quita la ropa mojada con delicadeza y abrígala con mantas, sacos y una capa exterior impermeable. Cubre cabeza y cuello.
+3. Calor en el tronco: pecho, axilas e ingles. Botellas calientes envueltas, nunca directamente en la piel.
+4. Si está despierta y puede tragar: bebidas calientes y dulces, sin alcohol.
+5. Trátala con mucha suavidad: movimientos bruscos pueden provocar arritmias.
+6. No frotes brazos ni piernas ni la metas en agua muy caliente.
+7. Si pierde el conocimiento: llama al 112, vigila la respiración y haz RCP si no respira. En hipotermia se reanima durante más tiempo.
+## Prevención
+Capas, ropa que no sea de algodón, comida energética, evitar sudar y mojarse.
