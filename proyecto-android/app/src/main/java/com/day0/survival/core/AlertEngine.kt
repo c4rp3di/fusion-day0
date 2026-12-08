@@ -73,10 +73,8 @@ class AlertEngine(private val db: Day0Db) {
                 if (w.trend3h <= -3) out.add(Alert("wxdrop", 1, "Presión cayendo ${String.format(java.util.Locale.US, "%.1f", w.trend3h)} hPa/3h", "Empeoramiento probable. " + w.text))
                 if (w.maxGust24h >= 60) out.add(Alert("wxgust", 2, "Rachas fuertes previstas", "Hasta ${w.maxGust24h.toInt()} km/h en 24 h."))
                 else if (w.maxPop24h >= 80) out.add(Alert("wxrain", 0, "Lluvia probable", "${w.maxPop24h}% de probabilidad en 24 h."))
+                Unit
             }
-        }
-        if (api == null || now - api.ts > 24 * 3_600_000L) {
-            // sin datos recientes: no alertar, solo informar en Meteo
         }
 
         if (i.sosActive) out.add(0, Alert("sos", 2, "SOS ACTIVO", "Difundiendo tu posición por todas las vías disponibles."))
