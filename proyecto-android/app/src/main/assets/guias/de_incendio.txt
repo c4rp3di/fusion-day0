@@ -1,0 +1,10 @@
+# Incendio forestal
+@cat: Desastres
+@tags: incendio, forestal, humo, fuego, evacuar
+@urgent: true
+1. Si hay aviso de evacuación, evacúa pronto, con la mochila de emergencia.
+2. Cierra ventanas y puertas, retira cortinas, riega alrededor si es seguro.
+3. Evacúa en sentido contrario al fuego, por zonas ya quemadas o despejadas si no puedes salir.
+4. Si te sorprende: busca zona sin vegetación, cúbrete con ropa de algodón, mójate si puedes, tápate la boca con paño húmedo y tumba en el suelo.
+5. En coche: ventanillas cerradas, luces encendidas, aparca en zona despejada, agáchate bajo el salpicadero.
+6. Humo: evita esfuerzo y usa mascarilla FFP2 si la tienes.
