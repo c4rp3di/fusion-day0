@@ -1,0 +1,17 @@
+# Hemorragia grave y torniquete
+@cat: Primeros auxilios
+@tags: hemorragia, sangrado, herida, torniquete, presión
+@urgent: true
+Una hemorragia grave puede matar en minutos. Actúa primero sobre el sangrado.
+## Pasos
+1. Protégete: usa guantes o una bolsa si puedes.
+2. Presión directa fuerte y continua sobre la herida con gasa, tela limpia o la mano. Mantén sin mirar.
+3. Si se empapa, no la quites: añade más tela encima y sigue presionando.
+4. Venda compresiva firme sobre la tela. Eleva la extremidad si no hay fractura.
+5. Si en un brazo o pierna el sangrado es masivo o no cede: coloca un torniquete 5 a 7 cm por encima de la herida, nunca sobre una articulación.
+6. Aprieta hasta que pare el sangrado, asegúralo y anota la hora. No lo aflojes: lo retirará el personal sanitario.
+7. Tumba a la persona, abrígala y vigila signos de shock. Llama al 112.
+## Torniquete improvisado
+Una cinta ancha (más de 3 cm) y un palo para girar. Evita cuerdas finas y cables. Debe doler: es normal.
+## Hemorragia nasal
+Sentado, inclinado hacia delante, apretar la parte blanda de la nariz 10 minutos sin soltar.
