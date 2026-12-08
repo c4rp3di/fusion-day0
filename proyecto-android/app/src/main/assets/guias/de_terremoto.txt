@@ -1,0 +1,11 @@
+# Terremoto
+@cat: Desastres
+@tags: terremoto, sismo, temblor, derrumbe
+@urgent: true
+1. Durante: agáchate, cúbrete bajo mesa resistente o junto a pared interior y agárrate. Lejos de ventanas y objetos que caen.
+2. En exterior: aléjate de edificios, postes y cables.
+3. En coche: detente en lugar despejado y espera.
+4. Tras el sismo: revisa heridas, huele gas, desconecta electricidad si hay daños, usa zapatos.
+5. Prepárate para réplicas. No uses ascensores. Evacúa si hay daños estructurales.
+6. En la costa, si el temblor es fuerte o largo, sube a terreno alto por posible tsunami.
+7. Usa mensajes de texto en lugar de llamadas para no saturar las redes.
