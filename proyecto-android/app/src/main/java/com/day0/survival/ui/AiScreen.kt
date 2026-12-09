@@ -117,7 +117,7 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
                                     val r = ai.loadModel(m.name, s.llamaCtx)
                                     loading = false
                                     info = if (r.isSuccess) "Modelo cargado" else "Error: ${r.exceptionOrNull()?.message}"
-                                    if (r.isSuccess) vm.update { it.copy(activeModel = m.name) }
+                                    if (r.isSuccess) vm.update { it.copy(activeModel = m.name, chatTemplate = ChatTemplate.guess(m.name)) }
                                 }
                             }
                             Small("Eliminar") { app.models.delete(m.name); models = app.models.list(); if (m.name == s.activeModel) ai.unload() }
@@ -127,24 +127,16 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
                 Hint("Espacio libre: ${String.format(java.util.Locale.US, "%.1f", app.models.freeBytes() / 1_073_741_824.0)} GB")
                 if (ai.llamaAvailable) Hint("llama.cpp disponible (GGUF).") else Hint("llama.cpp no compilado: los .gguf requieren day0.llama=true. Los .task/.bin de MediaPipe funcionan siempre.")
             }
-            Panel("Añadir modelo") {
-                Small("Importar desde el almacenamiento") { picker.launch(arrayOf("*/*")) }
-                Field(url, { url = it }, "…o descargar desde URL https")
-                Small("Descargar") {
-                    if (url.startsWith("http")) {
-                        info = "Descargando…"
-                        scope.launch {
-                            val r = app.models.download(url, null) { d, t -> progress = if (t > 0) d.toFloat() / t else 0.5f }
-                            progress = -1f
-                            info = r.fold({ "Descargado: $it" }, { "Error: ${it.message}" })
-                            models = app.models.list()
-                        }
-                    }
+            Panel("Añadir modelo desde el almacenamiento") {
+                Small("Importar archivo (.gguf, .task, .bin, .tflite)") { picker.launch(arrayOf("*/*")) }
+                Field(url, { url = it }, "…o descargar desde una URL https directa")
+                Small("Descargar URL") {
+                    if (url.startsWith("http")) app.models.startDownload(app.appScope, url, null, s.hfToken)
                 }
                 if (progress >= 0f) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
                 if (info.isNotEmpty()) Hint(info)
-                Hint("Sugerencias: Gemma 2B/3 cuantizado (.task) para MediaPipe; Qwen2.5 1.5B / Llama 3.2 1-3B Q4_K_M (.gguf). Hazlo con wifi y con la batería cargada.")
             }
+            ModelDownloader(vm) { models = app.models.list() }
             Panel("Parámetros") {
                 Text("Plantilla de chat", fontSize = 13.sp)
                 Chips(ChatTemplate.values().map { it.label }, s.chatTemplate.label) { sel ->
