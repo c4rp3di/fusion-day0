@@ -1,0 +1,14 @@
+# Neumonía, asma y problemas respiratorios
+@cat: Medicina sin hospital
+@tags: neumonia, asma, tos, respiracion, disnea, bronquitis, saturacion
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Neumonía
+Fiebre, tos con flemas, respiración rápida, dolor al respirar. Reposo semisentado, líquidos, antitérmico, aire limpio.
+## Alarma
+Más de 30 respiraciones por minuto, labios azulados, confusión, mucha dificultad para hablar: evacuación urgente.
+## Asma
+Inhalador, sentarse inclinado hacia delante, respirar despacio. Si no mejora tras varias dosis o no puede hablar, es grave.
+## Humo y polvo
+Evita humo en espacios cerrados; mascarilla FFP2 en incendios y escombros.
