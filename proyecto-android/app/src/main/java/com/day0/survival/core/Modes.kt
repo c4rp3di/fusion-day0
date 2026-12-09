@@ -36,16 +36,31 @@ enum class Mode(
 }
 
 enum class ChatTemplate(val label: String) {
-    GEMMA("Gemma"), CHATML("ChatML (Qwen, etc.)"), LLAMA3("Llama 3"), PLAIN("Texto plano");
+    GEMMA("Gemma"), CHATML("ChatML (Qwen, etc.)"), LLAMA3("Llama 3"), PHI3("Phi-3"), MISTRAL("Mistral"), PLAIN("Texto plano");
 
     fun wrap(system: String, user: String): String = when (this) {
         GEMMA -> "<start_of_turn>user\n$system\n\n$user<end_of_turn>\n<start_of_turn>model\n"
         CHATML -> "<|im_start|>system\n$system<|im_end|>\n<|im_start|>user\n$user<|im_end|>\n<|im_start|>assistant\n"
-        LLAMA3 -> "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n$system<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n$user<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+        LLAMA3 -> "<|start_header_id|>system<|end_header_id|>\n\n$system<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n$user<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+        PHI3 -> "<|system|>\n$system<|end|>\n<|user|>\n$user<|end|>\n<|assistant|>\n"
+        MISTRAL -> "[INST] $system\n\n$user [/INST]"
         PLAIN -> "$system\n\nPregunta: $user\nRespuesta:"
     }
 
     companion object {
         fun from(name: String?): ChatTemplate = values().firstOrNull { it.name == name } ?: GEMMA
+
+        /** Adivina la plantilla por el nombre del archivo/repositorio. */
+        fun guess(name: String): ChatTemplate {
+            val n = name.lowercase()
+            return when {
+                "qwen" in n || "smollm" in n || "chatml" in n || "hermes" in n -> CHATML
+                "llama-3" in n || "llama3" in n || "llama_3" in n -> LLAMA3
+                "gemma" in n -> GEMMA
+                "phi" in n -> PHI3
+                "mistral" in n || "mixtral" in n -> MISTRAL
+                else -> GEMMA
+            }
+        }
     }
 }
