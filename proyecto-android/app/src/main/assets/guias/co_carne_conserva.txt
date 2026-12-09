@@ -1,0 +1,11 @@
+# Procesar y conservar carne y pescado
+@cat: Comida
+@tags: carne, pescado, ahumado, salazon, curado, secado, conservar, tasajo
+@urgent: false
+1. Despieza y enfría rápidamente (menos de 4 grados si se puede).
+2. Salazón: capas de sal gruesa, escurre y seca; sirve para pescado y tiras de carne.
+3. Secado en tiras finas (cecina): sal, especias, secado al sol o fuego muy bajo.
+4. Ahumado en frío o caliente con maderas no resinosas; no es esterilizante: complementa a la sal.
+5. Grasa clarificada (manteca): conserva carne cocida cubierta de grasa.
+6. Descarta si hay mal olor, baba o color extraño.
+7. Cocina siempre antes de consumir si no está bien curado.
