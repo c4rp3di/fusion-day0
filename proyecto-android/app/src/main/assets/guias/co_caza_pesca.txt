@@ -1,0 +1,17 @@
+# Pesca, caza y trampas
+@cat: Comida
+@tags: pesca, caza, trampa, lazo, anzuelo, red, conejo, pescado
+@urgent: false
+Respeta la normativa y el entorno salvo emergencia vital.
+## Pesca
+1. Anzuelo, sedal y cebo (lombrices, insectos, restos). Mejor al amanecer y al atardecer.
+2. Líneas de fondo con varios anzuelos, nasas y redes en arroyos. Pescado siempre bien cocinado.
+3. Evita peces y mariscos de aguas contaminadas o con marea roja.
+## Trampas
+1. Lazos en pasos de conejos y liebres; revísalos cada pocas horas.
+2. Trampas de caja con cebo para pequeños mamíferos.
+3. Que la trampa no se convierta en peligro para personas y niños.
+## Caza y manejo
+1. Con guantes, evita animales enfermos (tularemia en conejos y liebres). Hígado con manchas: descartar.
+2. Sangrar, eviscerar y enfriar enseguida; cocinar a más de 70 grados.
+3. Aprovecha grasa, piel y huesos para caldo.
