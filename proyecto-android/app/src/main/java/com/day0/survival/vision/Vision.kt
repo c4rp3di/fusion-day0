@@ -110,7 +110,14 @@ class TfliteClassifier(private val modelFile: File, private val labelsFile: File
         inType = it.getInputTensor(0).dataType()
         outType = it.getOutputTensor(0).dataType()
         outN = it.getOutputTensor(0).shape().last()
-        labels = labelsFile?.takeIf { it.exists() }?.readLines()?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList()
+        labels = (labelsFile?.takeIf { it.exists() }?.readLines() ?: emptyList())
+            .map { line ->
+                val t = line.trim()
+                // formato CSV "id,nombre" (p. ej. etiquetas de Google AIY) → nombre
+                val m = Regex("^\\d+\\s*,\\s*(.+)$").find(t)
+                (m?.groupValues?.get(1) ?: t).trim('"')
+            }
+            .filter { it.isNotEmpty() && it.lowercase() != "id,name" }
     }
 
     fun classify(bmp: Bitmap, top: Int = 3): List<Prediction> {
