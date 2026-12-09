@@ -1,0 +1,19 @@
+# Infección grave y sepsis
+@cat: Medicina sin hospital
+@tags: sepsis, infeccion, fiebre, escalofrios, septicemia, antibiotico, pus
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+La sepsis es la respuesta del cuerpo a una infección grave. Sin tratamiento puede matar en horas o días.
+## Sospecha si hay infección conocida (herida, abceso, neumonía, orina, abdomen) más
+Fiebre o temperatura baja, escalofríos, pulso mayor de 100, respiración mayor de 22, confusión o somnolencia, mareo al ponerse de pie, piel moteada o fría, orina escasa y oscura.
+## Qué hacer
+1. Busca y trata el foco: limpia la herida, drena un abceso si procede, retira cuerpos extraños, alivia obstrucciones.
+2. Hidrata: sorbos frecuentes de agua con sales (suero oral). Es lo más importante sin vía intravenosa.
+3. Controla la fiebre con medidas físicas (ropa ligera, paños templados) y el antitérmico habitual.
+4. Posición cómoda, abrigo si tiembla, reposo.
+5. Si dispones de antibióticos pautados por un médico, úsalos según la receta y complétalos. No improvises con los de otra persona ni de otro uso.
+6. Controla constantes cada 2 horas y anótalas.
+7. Prioriza la evacuación a un centro con atención médica en cuanto sea posible.
+## Peor señal
+Confusión, piel moteada, pulso débil y rápido, orina casi nula: es una urgencia vital.
