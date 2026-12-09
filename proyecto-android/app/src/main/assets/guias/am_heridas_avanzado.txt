@@ -1,0 +1,23 @@
+# Heridas: limpieza, cierre y curas diarias
+@cat: Medicina sin hospital
+@tags: herida, irrigacion, sutura, cierre, curas, tiras, infeccion, corte, desbridamiento
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+La limpieza evita más infecciones que cualquier medicamento.
+## Limpieza (irrigación)
+1. Lávate las manos y usa guantes si los tienes.
+2. Controla el sangrado con presión.
+3. Irriga con agua potable (hervida o tratada) a presión: jeringa de 20 a 60 ml, o una bolsa de plástico limpia con un agujero pequeño. Usa de 250 a 1000 ml o más si está muy sucia.
+4. Retira suciedad y tejido muerto visible con pinzas limpias.
+5. Antiséptico en la piel alrededor; el interior se limpia con agua.
+## Cuándo cerrar y cuándo no
+1. Heridas limpias, con menos de 6 a 8 horas (cara hasta 24 horas), bordes que se juntan fácilmente: se pueden cerrar con tiras adhesivas o pegamento cutáneo (cianoacrilato) o sutura.
+2. Heridas sucias, mordeduras, punzantes o de más de 12 horas: déjalas abiertas, límpialas y tápalas. Cierre diferido a los 3 a 5 días si están limpias.
+## Cura diaria
+1. Apósito limpio y húmedo o con pomada, cambiado una o dos veces al día o cuando se moje.
+2. Mira cada vez: enrojecimiento que crece, calor, hinchazón, pus, mal olor, fiebre, rayas rojas hacia el corazón.
+3. La miel de uso médico, con el apósito, ayuda en heridas sucias.
+4. Vacuna del tétanos al día (refuerzo cada 10 años).
+## Si empeora
+Abre, vuelve a limpiar y evalúa sepsis. Antibióticos solo si los tiene pautados un médico.
