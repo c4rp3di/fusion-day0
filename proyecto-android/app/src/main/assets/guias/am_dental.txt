@@ -1,0 +1,17 @@
+# Dolor de muelas y problemas dentales
+@cat: Medicina sin hospital
+@tags: diente, muela, dolor dental, absceso dental, avulsion, caries
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Dolor
+1. Limpia con hilo o cepillo. Enjuague con agua tibia con sal.
+2. Frío por fuera, analgesia habitual.
+3. Clavo de olor (eugenol) sobre el diente, con precaución: puede irritar la encía.
+4. Empaste provisional con cera dental si hay un hueco.
+## Diente arrancado entero (por golpe)
+1. Sujétalo por la corona, no por la raíz. Aclara con suero o leche si está sucio, sin frotar.
+2. Recoloca en su sitio y muerde un paño suavemente. Si no puedes, guárdalo en leche o bajo la lengua.
+3. Cuanto antes, mejor (menos de 30 minutos).
+## Absceso dental
+Hinchazón en la cara o encía, fiebre, dolor al tragar o abrir la boca: puede extenderse al cuello y comprometer la respiración. Es urgente evacuar.
