@@ -18,6 +18,7 @@ data class CatalogModel(
 
 object Hf {
     val catalog = listOf(
+        CatalogModel("Salamandra 2B Instruct (BSC, ibérico/español)", "BSC-LT/salamandra-2b-instruct-gguf", "", 1700, "Multilingüe europeo (castellano, catalán, gallego, euskera). Elige la cuantización Q4_K_M."),
         CatalogModel("Qwen2.5 0.5B Instruct (muy rápido)", "Qwen/Qwen2.5-0.5B-Instruct-GGUF", "qwen2.5-0.5b-instruct-q4_k_m.gguf", 400, "Mínimo consumo; respuestas simples."),
         CatalogModel("Qwen2.5 1.5B Instruct (equilibrado)", "Qwen/Qwen2.5-1.5B-Instruct-GGUF", "qwen2.5-1.5b-instruct-q4_k_m.gguf", 1100, "Buen equilibrio calidad/batería."),
         CatalogModel("Qwen2.5 3B Instruct (recomendado)", "Qwen/Qwen2.5-3B-Instruct-GGUF", "qwen2.5-3b-instruct-q4_k_m.gguf", 2100, "Mejor razonamiento; usa más batería y RAM."),
