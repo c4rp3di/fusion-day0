@@ -1,0 +1,13 @@
+# Filtro de agua casero y pozos
+@cat: Agua
+@tags: filtro, carbon, arena, pozo, agua turbia, biosand, depositar
+@urgent: false
+Reduce la turbiedad, no garantiza que el agua sea potable: desinfecta después.
+## Filtro en botella o cubo
+Capas de abajo arriba: tela o algodón, carbón vegetal triturado, arena fina, arena gruesa, grava. Vierte lentamente y recoge. Desecha los primeros litros.
+## Después
+Hervir 1 minuto o cloro (2 gotas por litro y 30 minutos).
+## Pozos y manantiales
+Protege de contaminación: pozos a más de 30 m de letrinas y corrales, tapa, borde elevado y desagüe alejado.
+## Química
+Vertidos industriales, combustibles, pesticidas o aguas con olor, color o espuma extraños no se arreglan hirviendo. Evítalos.
