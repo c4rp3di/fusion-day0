@@ -1,0 +1,15 @@
+# Cuidar a un enfermo durante semanas
+@cat: Medicina sin hospital
+@tags: enfermo, cama, cuidados, ulceras por presion, higiene, hidratacion, paciente
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+1. Hidratación: que beba pequeñas cantidades a menudo; la orina clara indica buen estado.
+2. Alimentación: caldos, papillas, hidratos y proteínas en pequeñas tomas.
+3. Cambios de posición cada 2 horas para evitar úlceras por presión. Vigila talones, sacro y caderas. Piel limpia y seca.
+4. Higiene: lavado de manos del cuidador antes y después, ropa de cama limpia, cuidado de la boca.
+5. Ventilación y temperatura confortables.
+6. Constantes cada 4 a 6 horas en un registro.
+7. Seguridad: evita caídas y no dejes solo a quien tenga fiebre alta o confusión.
+8. Aislamiento si hay enfermedad contagiosa: una habitación, mascarilla, residuos en bolsa doble.
+9. Cuida al cuidador: turnos y descanso.
