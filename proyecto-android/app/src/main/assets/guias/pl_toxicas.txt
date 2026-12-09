@@ -1,0 +1,20 @@
+# Plantas y setas tóxicas peligrosas (zona templada)
+@cat: Plantas
+@tags: toxicas, cicuta, dedalera, belladona, tejo, adelfa, amanita, setas, venenosas, lirio
+@urgent: true
+Aprende a reconocer lo más peligroso. Ante la duda: no comer, no tocar con cara ni boca.
+## Muy peligrosas
+1. Cicuta (Conium maculatum): planta alta con tallo manchado de púrpura y olor a ratón; se confunde con perejil, zanahoria silvestre y anís.
+2. Cicuta acuática y Oenante (Oenanthe crocata): raíces similares a nabos, junto al agua.
+3. Dedalera (Digitalis): flores en campanilla; afecta al corazón.
+4. Belladona (Atropa) y beleño: bayas negras brillantes; delirio.
+5. Estramonio (Datura): flores en trompeta, frutos espinosos.
+6. Tejo (Taxus): todas sus partes salvo la carne roja del arilo; semillas muy tóxicas.
+7. Adelfa (Nerium): hojas lanceoladas, no uses su leña ni su humo.
+8. Acónito (Aconitum): flores azules en capucha.
+9. Ricino: semillas moteadas.
+10. Lirio de los valles y cólquico: se confunden con ajo silvestre (el ajo silvestre huele a ajo al estrujar la hoja; si no huele, no lo comas).
+## Setas
+Amanita phalloides (oronja verde), Amanita virosa, galerinas y Lepiota: pueden matar y se confunden con comestibles. El inicio de síntomas a las 6 a 24 horas es de peor pronóstico.
+## Si hay sospecha
+Guarda la muestra y ve a la guía de intoxicaciones.
