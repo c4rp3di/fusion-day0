@@ -1,0 +1,18 @@
+# Enfermedades crónicas en una crisis
+@cat: Medicina sin hospital
+@tags: diabetes, hipertension, asma, epilepsia, insulina, cardiaco, cronico
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Diabetes
+Tipo 1 sin insulina es una emergencia en pocos días: sed intensa, orina abundante, náuseas, respiración profunda y aliento a fruta indican cetoacidosis. Hidrata y evacúa. Tipo 2: reduce azúcares y harinas, hidrátate, camina, vigila hipoglucemias si tomas pastillas.
+## Hipertensión y corazón
+Sal baja, reposo, no suspendas la medicación bruscamente. Dolor torácico, falta de aire o hinchazón de piernas que crece: grave.
+## Asma
+Inhalador de rescate siempre al alcance. Posición sentada inclinada, respiración lenta, sin humo ni polvo.
+## Epilepsia
+No interrumpas la medicación. Evita falta de sueño, alcohol y calor extremo.
+## Insuficiencia renal o anticoagulantes
+Sin diálisis o control, la situación es muy delicada: busca ayuda. Ante sangrados con anticoagulantes, presión directa y evacuación.
+## Plan
+Habla con tu médico antes de que haga falta: medicación de reserva y qué hacer en cada escenario.
