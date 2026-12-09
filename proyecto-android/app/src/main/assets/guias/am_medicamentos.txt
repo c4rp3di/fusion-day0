@@ -1,0 +1,13 @@
+# Gestionar medicamentos sin farmacia
+@cat: Medicina sin hospital
+@tags: medicamentos, caducidad, antibioticos, insulina, almacenar, medicacion cronica
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+1. Inventario: apunta nombre, dosis, caducidad y para quién. Usa Recursos → Inventario con categoría Médico.
+2. Conservar: fresco, seco, oscuro, en su envase original.
+3. Caducidad: muchos medicamentos sólidos (comprimidos, cápsulas) mantienen buena parte de su potencia más allá de la fecha, pero no es una garantía. No te fíes de insulina, adrenalina, nitroglicerina, antibióticos líquidos ni colirios caducados.
+4. Insulina sin nevera: unidades abiertas aguantan unas 4 semanas a menos de 25 a 30 grados; protégela del calor y del sol.
+5. Antibióticos: solo con indicación médica, y completa la pauta. No guardes sobras para otros usos ni los compartas.
+6. Crónicos: planifica reservas de al menos 30 días y habla con tu médico para tener un plan de crisis.
+7. Raciona con criterio si hay escasez, priorizando los que son vitales (insulina, antiepilépticos, anticoagulantes, corticoides crónicos).
