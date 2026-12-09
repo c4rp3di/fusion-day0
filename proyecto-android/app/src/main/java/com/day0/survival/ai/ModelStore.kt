@@ -27,7 +27,7 @@ class ModelStore(private val context: Context) {
         name.endsWith(".gguf", true) -> "GGUF"
         name.endsWith(".task", true) || name.endsWith(".bin", true) -> "MEDIAPIPE"
         name.endsWith(".tflite", true) -> "TFLITE"
-        name.endsWith(".txt", true) -> "ETIQUETAS"
+        name.endsWith(".txt", true) || name.endsWith(".csv", true) -> "ETIQUETAS"
         else -> "OTRO"
     }
 
