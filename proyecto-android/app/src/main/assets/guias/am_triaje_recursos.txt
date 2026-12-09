@@ -1,0 +1,14 @@
+# Priorizar cuando faltan recursos médicos
+@cat: Medicina sin hospital
+@tags: triaje, recursos, priorizar, etica, escasez, decisiones
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+1. Primero tu seguridad y la del grupo.
+2. Atiende antes lo que mata rápido y puede revertirse: vía aérea, hemorragia grave, shock, hipotermia.
+3. Después lo que puede esperar horas, y por último lo leve.
+4. Reparte el material limitado pensando en el mayor beneficio para el mayor número.
+5. Decide en grupo cuando puedas y registra tus decisiones en la bitácora.
+6. Reevalúa con frecuencia: los pacientes cambian.
+7. Reserva tiempo para el descanso de quienes atienden.
+Day0 incluye triaje START para varias víctimas en Salud → Triaje.
