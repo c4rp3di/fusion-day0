@@ -54,7 +54,7 @@ enum class ChatTemplate(val label: String) {
         fun guess(name: String): ChatTemplate {
             val n = name.lowercase()
             return when {
-                "qwen" in n || "smollm" in n || "chatml" in n || "hermes" in n -> CHATML
+                "qwen" in n || "salamandra" in n || "smollm" in n || "chatml" in n || "hermes" in n -> CHATML
                 "llama-3" in n || "llama3" in n || "llama_3" in n -> LLAMA3
                 "gemma" in n -> GEMMA
                 "phi" in n -> PHI3
