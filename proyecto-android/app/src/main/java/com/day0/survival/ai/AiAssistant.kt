@@ -8,7 +8,25 @@ import com.day0.survival.data.KbHit
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
 
-data class ChatMsg(val fromUser: Boolean, val text: String, val engine: String = "", val ts: Long = System.currentTimeMillis())
+data class ChatMsg(
+    val fromUser: Boolean, val text: String, val engine: String = "", val ts: Long = System.currentTimeMillis(),
+    val thinking: String = "", val trace: String = "", val stats: String = ""
+)
+
+/** Estado en vivo de una generación (para mostrar progreso, pensamiento y traza). */
+data class LiveGen(
+    val active: Boolean = false, val phase: String = "", val answer: String = "", val thinking: String = "",
+    val trace: List<String> = emptyList(), val startedAt: Long = 0L, val firstTokenAt: Long = 0L, val pieces: Int = 0
+)
+
+/** Separa el razonamiento <think>…</think> (Qwen3, DeepSeek-R1…) de la respuesta final. */
+fun splitThink(raw: String): Pair<String, String> {
+    val s = raw.indexOf("<think>")
+    if (s < 0) return Pair("", raw)
+    val e = raw.indexOf("</think>", s)
+    return if (e < 0) Pair(raw.substring(s + 7).trim(), raw.substring(0, s).trim())
+    else Pair(raw.substring(s + 7, e).trim(), (raw.substring(0, s) + raw.substring(e + 8)).trim())
+}
 
 /** Contexto vivo que se inyecta en cada consulta (sensores, suministros, modo...). */
 data class LiveContext(
@@ -41,6 +59,9 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
     val busy = MutableStateFlow(false)
     val engineLabel = MutableStateFlow("Base de conocimiento (sin LLM)")
     val lastError = MutableStateFlow("")
+    val live = MutableStateFlow(LiveGen())
+    @Volatile private var cancelFlag = false
+    fun cancel() { cancelFlag = true }
 
     private val mediaPipe = MediaPipeEngine(context)
     private var llama: LlamaEngine? = null
@@ -100,7 +121,7 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
 
     suspend fun ask(
         question: String,
-        live: LiveContext,
+        live0: LiveContext,
         template: ChatTemplate,
         maxTokens: Int,
         lowPowerBlock: Boolean
@@ -108,6 +129,15 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
         if (question.isBlank() || busy.value) return
         messages.value = messages.value + ChatMsg(true, question)
         busy.value = true
+        cancelFlag = false
+        val t0 = System.currentTimeMillis()
+        val trace = ArrayList<String>()
+        fun sec() = String.format(java.util.Locale.US, "%5.1fs", (System.currentTimeMillis() - t0) / 1000.0)
+        fun step(text: String, phase: String) {
+            trace.add(sec() + "  " + text)
+            live.value = live.value.copy(active = true, phase = phase, trace = trace.toList())
+        }
+        live.value = LiveGen(active = true, phase = "Buscando en las guías…", startedAt = t0)
         try {
             val eng = active
             if (eng == null || !eng.isLoaded || lowPowerBlock) {
@@ -117,22 +147,50 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
                 return
             }
             val hits: List<KbHit> = Kb.search(question, 2)
+            step("Guías consultadas: " + (if (hits.isEmpty()) "ninguna relevante" else hits.joinToString(" · ") { it.doc.title }), "Preparando el prompt…")
             val ref = hits.joinToString("\n---\n") { "[${it.doc.title}] ${it.passage.take(650)}" }
             val user = (if (ref.isNotBlank()) "Datos de referencia:\n$ref\n\n" else "") + "Pregunta: $question"
-            val prompt = template.wrap(systemPrompt(live), user)
-            val res = eng.generate(prompt, maxTokens) { }
-            val text: String? = res.getOrNull()
-            res.exceptionOrNull()?.let { lastError.value = it.message ?: "Error de inferencia" }
-            if (text.isNullOrBlank()) {
+            val prompt = template.wrap(systemPrompt(live0), user)
+            step("Prompt de ~${prompt.length / 3} tokens (${prompt.length} caracteres) enviado a $activeName", "Procesando el prompt (la CPU está leyendo todo el texto)…")
+
+            var pieces = 0
+            var firstAt = 0L
+            val res = eng.generate(prompt, maxTokens) { partial ->
+                pieces++
+                if (pieces == 1) {
+                    firstAt = System.currentTimeMillis()
+                    trace.add(sec() + "  Primer token recibido (el modelo ya genera)")
+                }
+                if (pieces <= 3 || pieces % 2 == 0) {
+                    val (th, an) = splitThink(partial)
+                    live.value = live.value.copy(
+                        phase = if (th.isNotEmpty() && an.isEmpty()) "Pensando…" else "Generando respuesta…",
+                        answer = an, thinking = th, pieces = pieces, firstTokenAt = firstAt, trace = trace.toList()
+                    )
+                }
+                !cancelFlag
+            }
+            val raw: String? = res.getOrNull()
+            res.exceptionOrNull()?.let { lastError.value = it.message ?: "Error de inferencia"; trace.add(sec() + "  Error: " + lastError.value) }
+            val total = (System.currentTimeMillis() - t0) / 1000.0
+            val genSec = if (firstAt > 0) (System.currentTimeMillis() - firstAt) / 1000.0 else 0.0
+            val stats = String.format(java.util.Locale.US, "%.0f s en total", total) +
+                (if (pieces > 0 && genSec > 0.5) String.format(java.util.Locale.US, " · %d piezas · %.1f piezas/s", pieces, pieces / genSec) else "")
+            if (raw.isNullOrBlank()) {
                 messages.value = messages.value + ChatMsg(
                     false,
-                    "⚠️ El modelo no respondió (${lastError.value}). Respuesta de las guías:\n\n" + kbAnswer(question), "KB"
+                    "⚠️ El modelo no respondió (${lastError.value}). Respuesta de las guías:\n\n" + kbAnswer(question), "KB",
+                    trace = trace.joinToString("\n"), stats = stats
                 )
             } else {
-                val cleaned = text.replace("<end_of_turn>", "").replace("<|im_end|>", "").replace("<|eot_id|>", "").replace("<|end|>", "").replace("</s>", "").trim()
-                messages.value = messages.value + ChatMsg(false, cleaned, activeName)
+                val (th, an) = splitThink(raw)
+                var cleaned = an.replace("<end_of_turn>", "").replace("<|im_end|>", "").replace("<|eot_id|>", "")
+                    .replace("<|end|>", "").replace("</s>", "").trim()
+                if (cancelFlag) cleaned += "\n\n(⏹ cancelado)"
+                messages.value = messages.value + ChatMsg(false, cleaned, activeName, thinking = th, trace = trace.joinToString("\n"), stats = stats)
             }
         } finally {
+            live.value = LiveGen()
             busy.value = false
         }
     }
