@@ -1,0 +1,15 @@
+# Intoxicaciones: setas, plantas, químicos y medicamentos
+@cat: Medicina sin hospital
+@tags: intoxicacion, envenenamiento, setas, plantas, toxicos, quimicos, vomito, carbon
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+1. Saca a la persona de la fuente (humo, gas, producto).
+2. Identifica qué, cuánto y a qué hora. Guarda envase, planta o seta para identificar.
+3. No provoques el vómito. No des leche ni remedios caseros.
+4. Si tienes acceso a un centro de toxicología, llama (España: 91 562 04 20). Sigue sus instrucciones.
+5. Si está consciente, sorbos de agua. Si está dormida, de lado.
+6. Carbón activado solo si lo indican y la persona está consciente.
+7. Vigila respiración, consciencia y pulso; RCP si hace falta.
+## Setas
+Dolor abdominal y vómitos 6 a 24 horas después de comerlas es grave (amanitas): mejoría aparente y fallo hepático días después. Evacuación.
