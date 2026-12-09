@@ -10,7 +10,7 @@ interface LlmEngine {
     val name: String
     val isLoaded: Boolean
     suspend fun load(path: String): Result<Unit>
-    suspend fun generate(prompt: String, maxTokens: Int, onPartial: (String) -> Unit): Result<String>
+    suspend fun generate(prompt: String, maxTokens: Int, onPartial: (String) -> Boolean): Result<String>
     fun close()
 }
 
@@ -43,7 +43,7 @@ class MediaPipeEngine(private val context: Context) : LlmEngine {
         loadedMax = maxTokens
     }
 
-    override suspend fun generate(prompt: String, maxTokens: Int, onPartial: (String) -> Unit): Result<String> =
+    override suspend fun generate(prompt: String, maxTokens: Int, onPartial: (String) -> Boolean): Result<String> =
         withContext(Dispatchers.Default) {
             runCatching {
                 if (llm == null) error("Modelo no cargado")
@@ -89,7 +89,7 @@ class LlamaEngine(private val ctxSize: () -> Int) : LlmEngine {
         }
     }
 
-    override suspend fun generate(prompt: String, maxTokens: Int, onPartial: (String) -> Unit): Result<String> =
+    override suspend fun generate(prompt: String, maxTokens: Int, onPartial: (String) -> Boolean): Result<String> =
         withContext(Dispatchers.Default) {
             runCatching {
                 if (handle == 0L) error("Modelo no cargado")
@@ -97,7 +97,6 @@ class LlamaEngine(private val ctxSize: () -> Int) : LlmEngine {
                 val res = nativeGenerate(handle, prompt, maxTokens, LlamaTokenCallback { piece ->
                     sb.append(piece)
                     onPartial(sb.toString())
-                    true
                 })
                 if (res.isNotEmpty()) res else sb.toString()
             }
