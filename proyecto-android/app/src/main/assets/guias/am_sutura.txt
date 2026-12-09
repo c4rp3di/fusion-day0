@@ -1,0 +1,20 @@
+# Sutura y cierre de heridas limpias
+@cat: Medicina sin hospital
+@tags: sutura, puntos, grapas, tiras, pegamento, cierre, coser
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+Solo en heridas limpias, recientes, no mordeduras ni punzantes profundas. Si dudas, deja abierta (ver heridas).
+## Alternativas más sencillas
+Tiras adhesivas (steri-strip) o cinta adhesiva en mariposa, y pegamento cutáneo médico en cortes pequeños: aplícalo sobre los bordes unidos, no dentro.
+## Sutura simple (puntos sueltos)
+1. Material estéril: aguja curva y hilo, pinzas, tijeras (hervir 10 minutos). Manos lavadas y guantes.
+2. Limpia e irriga. Si hay anestésico local pautado, úsalo; si no, frío para reducir el dolor.
+3. Entra con la aguja perpendicular a 0,5 cm del borde, sal por el otro lado a la misma distancia.
+4. Anuda con 3 a 4 nudos, sin apretar de más: los bordes deben tocarse sin que la piel se ponga blanca.
+5. Pon puntos cada 0,5 a 1 cm.
+6. Cuero cabelludo: se puede cerrar anudando mechones de pelo con tira adhesiva.
+## Retirada
+Cara 5 días, tronco y brazos 7 a 10, piernas, manos y articulaciones 10 a 14.
+## No cierres
+Heridas sucias, mordeduras, de más de 12 horas, o con signos de infección.
