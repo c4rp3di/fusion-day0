@@ -1,0 +1,16 @@
+# Lesión de columna y cuello
+@cat: Medicina sin hospital
+@tags: columna, cuello, espalda, inmovilizar, medula, collarin, caida
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Sospecha
+Caída de altura, accidente de tráfico o golpe fuerte, dolor de cuello o espalda, hormigueo, pérdida de fuerza o sensibilidad, pérdida de consciencia.
+## Qué hacer
+1. No muevas a la persona si no hay peligro inmediato. Pide que no mueva la cabeza.
+2. Sujeta cabeza y cuello en línea con el cuerpo con ambas manos. Collarín improvisado con toalla enrollada.
+3. Si hay que moverla (fuego, derrumbe, vomita o no respira): movimiento en bloque con 3 o 4 personas, manteniendo cabeza, cuello y tronco en línea.
+4. Vómito: gira en bloque de lado.
+5. Mantén caliente y vigila respiración.
+## Cuándo se puede descartar (si no hay evacuación)
+Solo si está totalmente alerta y sobria, sin dolor de cuello al presionar, sin hormigueo ni debilidad, sin otra lesión muy dolorosa, y puede girar el cuello 45 grados a cada lado sin dolor. Si falla algo, trátala como lesión.
