@@ -1,0 +1,22 @@
+# Fracturas: alinear, férulas y pelvis
+@cat: Medicina sin hospital
+@tags: fractura, alinear, ferula, pelvis, fémur, clavicula, costillas, cuello, collar
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Alinear una fractura
+Hazlo solo si la extremidad está muy deformada y el pie o la mano están fríos, pálidos o sin pulso, o si no puedes inmovilizarla en esa posición.
+1. Sujeta por encima y por debajo de la fractura.
+2. Aplica tracción suave y firme en el eje del hueso y recoloca hasta la posición normal.
+3. Para si hay mucha resistencia o dolor insoportable.
+4. Férula y comprueba otra vez el pulso, color y sensibilidad.
+## Férulas
+Rígida y acolchada, que incluya articulaciones arriba y abajo. Mochila, ramas, cartón, revistas enrolladas. Clavícula u hombro: cabestrillo y vendaje al tronco.
+## Pelvis (traumatismo grave o caída)
+Dolor al presionar las caderas, no puede levantar piernas. No muevas ni "abras" la pelvis. Envuelve una sábana a la altura de las caderas (los trocánteres) y aprieta, y ata las rodillas y tobillos juntos. Riesgo de hemorragia interna: shock.
+## Fémur
+Dolor intenso en el muslo, pierna acortada o girada. Inmoviliza atando la pierna sana a la lesionada con acolchado; una férula de tracción improvisada solo si sabes hacerla.
+## Costillas
+No se vendan. Respirar hondo cada hora, analgesia, posición semisentada. Vigila neumonía y dificultad respiratoria.
+## Cuello
+Collarín improvisado con toalla enrollada o prenda gruesa; mejor sujetar la cabeza en línea con el cuerpo.
