@@ -45,7 +45,8 @@ data class Settings(
     val trackRecording: Boolean = false,
     val currentTrackId: Long = 0L,
     val ttsEnabled: Boolean = true,
-    val onboarded: Boolean = false
+    val onboarded: Boolean = false,
+    val hfToken: String = ""
 )
 
 class Prefs(private val context: Context) {
@@ -85,6 +86,7 @@ class Prefs(private val context: Context) {
         val trackId = longPreferencesKey("trackId")
         val tts = booleanPreferencesKey("tts")
         val onboarded = booleanPreferencesKey("onboarded")
+        val hfToken = stringPreferencesKey("hfToken")
     }
 
     private fun Preferences.toSettings(): Settings {
@@ -124,7 +126,8 @@ class Prefs(private val context: Context) {
             trackRecording = this[K.rec] ?: d.trackRecording,
             currentTrackId = this[K.trackId] ?: 0L,
             ttsEnabled = this[K.tts] ?: d.ttsEnabled,
-            onboarded = this[K.onboarded] ?: d.onboarded
+            onboarded = this[K.onboarded] ?: d.onboarded,
+            hfToken = this[K.hfToken] ?: ""
         )
     }
 
@@ -170,6 +173,7 @@ class Prefs(private val context: Context) {
             p[K.trackId] = s.currentTrackId
             p[K.tts] = s.ttsEnabled
             p[K.onboarded] = s.onboarded
+            p[K.hfToken] = s.hfToken
         }
     }
 
