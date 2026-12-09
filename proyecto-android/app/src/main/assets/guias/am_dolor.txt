@@ -1,0 +1,15 @@
+# Control del dolor
+@cat: Medicina sin hospital
+@tags: dolor, analgesia, paracetamol, ibuprofeno, antiinflamatorio, analgesico
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Sin medicamentos
+Reposo, posición cómoda, frío en lesiones recientes (20 minutos), calor en contracturas, férulas, distracción y respiración lenta.
+## Con analgésicos habituales
+1. Paracetamol: respeta la dosis máxima diaria del prospecto; en exceso daña el hígado. Evita alcohol.
+2. Ibuprofeno u otros antiinflamatorios: con comida; evitar en úlcera, enfermedad renal, deshidratación, embarazo y en niños pequeños.
+3. No combines dos antiinflamatorios.
+4. Respeta intervalos entre dosis. Anota lo tomado y la hora.
+## Dolor que no cede
+Evalúa siempre la causa: fractura, infección, abdomen, dolor torácico. El dolor es una señal.
