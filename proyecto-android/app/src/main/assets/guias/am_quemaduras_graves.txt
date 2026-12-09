@@ -1,0 +1,16 @@
+# Quemaduras extensas
+@cat: Medicina sin hospital
+@tags: quemaduras, extensas, regla de los 9, hidratacion, electrica, inhalacion
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Extensión
+Regla de los 9 en adulto: cabeza 9 por ciento, cada brazo 9, tórax y abdomen por delante 18, espalda 18, cada pierna 18, genitales 1. La palma de la mano de la víctima es aproximadamente el 1 por ciento.
+## Si es de más del 10 al 15 por ciento (o menos en niños y ancianos)
+1. Detén el proceso: aparta de la fuente. Enfría 20 minutos solo las zonas pequeñas; en quemaduras extensas, no enfríes de más: hipotermia.
+2. Cubre con paños limpios y húmedos, o film, y abriga todo el cuerpo.
+3. Hidratación oral abundante en sorbos con suero oral.
+4. Analgesia y vigilancia constante.
+5. Evacuación prioritaria.
+## Alarmas
+Quemaduras de cara con ronquera o pelos de la nariz chamuscados: vía aérea afectada. Eléctricas: revisa el corazón. Circulares en extremidades: pueden cortar la circulación.
