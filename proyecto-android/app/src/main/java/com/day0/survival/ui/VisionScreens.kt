@@ -223,13 +223,19 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
 
     Page("Visión IA", { nav.back() }) {
         if (!s.mode.visionAllowed) Panel("Modo ${s.mode.label}", Color(0xFFFFB300)) { Text("La visión está desaconsejada en este modo para ahorrar batería. Puedes usarla igualmente.", fontSize = 13.sp) }
+        Panel("Cómo hacer que identifique plantas") {
+            Text("Day0 no trae un modelo de plantas dentro: necesita uno en formato TFLite más su lista de etiquetas.", fontSize = 13.sp)
+            Text("1) Consigue un clasificador de plantas TFLite (p. ej. «AIY Vision Classifier Plants V1», de Google, en Kaggle Models; o busca «plants tflite» en Hugging Face desde IA → Gestor de modelos con el filtro «Todos»).\n2) Consigue también su archivo de etiquetas (.txt o .csv) y deja el MISMO nombre que el modelo (planta.tflite + planta.txt) o llámalo labels.txt.\n3) Impórtalos aquí con «Importar modelo o etiquetas».\n4) Toca el modelo para activarlo y apunta a la planta.", fontSize = 13.sp)
+            Hint("Si los resultados salen en inglés o en latín, es normal. Revisa la guía «Identificar plantas con Visión IA» antes de fiarte.")
+            Small("Abrir gestor de modelos (IA)") { nav.go(Dest.AI) }
+        }
         Panel("Modelo TFLite") {
             Hint("Importa un clasificador de imágenes .tflite (plantas, setas, rocas, huellas…) y, junto a él, un .txt con las etiquetas del mismo nombre (p. ej. planta.tflite + planta.txt).")
             models.forEach { m ->
                 Small((if (chosen == m.name) "✓ " else "") + m.name, Modifier.fillMaxWidth()) {
                     classifier?.close()
                     val base = m.name.substringBeforeLast('.')
-                    val labels = app.models.file("$base.txt").takeIf { it.exists() } ?: app.models.file("labels.txt")
+                    val labels = listOf("$base.txt", "$base.csv", "labels.txt", "labels.csv").map { app.models.file(it) }.firstOrNull { it.exists() }
                     val c = TfliteClassifier(app.models.file(m.name), labels)
                     val r = c.load()
                     if (r.isSuccess) { classifier = c; chosen = m.name; msg = "Modelo listo" } else { classifier = null; msg = "Error: ${r.exceptionOrNull()?.message}" }
