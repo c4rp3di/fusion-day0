@@ -1,0 +1,15 @@
+# Botiquín ampliado para largo plazo (habla antes con tu médico)
+@cat: Medicina sin hospital
+@tags: botiquin, material, medicamentos, lista, antibioticos, sutura, termometro
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+Consulta con un profesional sanitario qué medicamentos con receta puede indicarte y cómo usarlos antes de una emergencia.
+## Material
+Guantes, gasas, vendas, apósitos, tiras adhesivas, pegamento cutáneo, suero fisiológico, jeringas de irrigación, tijeras, pinzas, bisturí o lancetas estériles, kit de sutura, férula moldeable, torniquete, vendaje compresivo, manta térmica, termómetro, pulsioxímetro, tensiómetro, glucómetro si eres diabético.
+## Medicación habitual
+Analgésico y antitérmico, antihistamínico, sales de rehidratación, antidiarreico, antiácido, repelente, protector solar, colirio.
+## Con prescripción (a hablar con tu médico)
+Antibióticos de uso general, analgésicos específicos, corticoide, adrenalina autoinyectable si eres alérgico, medicación crónica para varias semanas.
+## Formación
+Un curso de primeros auxilios y de medicina en entornos aislados vale más que cualquier material.
