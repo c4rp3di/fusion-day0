@@ -129,7 +129,7 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
                     "⚠️ El modelo no respondió (${lastError.value}). Respuesta de las guías:\n\n" + kbAnswer(question), "KB"
                 )
             } else {
-                val cleaned = text.replace("<end_of_turn>", "").replace("<|im_end|>", "").replace("<|eot_id|>", "").trim()
+                val cleaned = text.replace("<end_of_turn>", "").replace("<|im_end|>", "").replace("<|eot_id|>", "").replace("<|end|>", "").replace("</s>", "").trim()
                 messages.value = messages.value + ChatMsg(false, cleaned, activeName)
             }
         } finally {
