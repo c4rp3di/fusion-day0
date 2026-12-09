@@ -1,0 +1,16 @@
+# Identificar plantas con Visión IA (y sus límites)
+@cat: Plantas
+@tags: plantas, identificar, vision, camara, tflite, setas, comestible
+@urgent: false
+La identificación automática es una pista, no un permiso para comer. Un error puede ser mortal.
+## Cómo usarla
+1. Necesitas un modelo de clasificación de plantas en formato TFLite y su archivo de etiquetas (ver Más → Visión IA).
+2. Fotografía varias partes de la misma planta: hoja (haz y envés), flor, fruto, tallo y hábitat.
+3. Buena luz, el objeto centrado y de cerca, fondo sencillo.
+4. Prueba desde varios ángulos: si el resultado cambia mucho, no es fiable.
+## Regla de las tres confirmaciones
+No comas una planta silvestre salvo que: (1) la identifiques por rasgos propios (no solo por la IA), (2) la confirmes con una guía fiable o una persona experta, y (3) conozcas sus parecidos peligrosos.
+## Pruebas que no sirven
+Que la coman animales, que huela bien, que tenga látex o color determinado, o la "prueba de comestibilidad" de un tirón.
+## Mejor
+Prioriza plantas muy reconocibles y sin parecidos mortales, y consulta la guía de plantas tóxicas.
