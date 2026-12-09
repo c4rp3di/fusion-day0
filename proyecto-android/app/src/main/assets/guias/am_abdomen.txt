@@ -1,0 +1,16 @@
+# Dolor abdominal, apendicitis y heridas del abdomen
+@cat: Medicina sin hospital
+@tags: abdomen, apendicitis, dolor barriga, evisceracion, vomito, peritonitis
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Dolor abdominal que preocupa
+Dolor continuo que empeora, abdomen duro como una tabla, vómitos persistentes, fiebre, sangre en vómito o heces, dolor que no deja caminar o toser.
+## Sospecha de apendicitis
+Dolor que empieza alrededor del ombligo y se va abajo a la derecha, náuseas, pérdida de apetito, fiebre baja, dolor al toser o al saltar.
+1. No comer ni tomar laxantes. Pequeños sorbos de agua si no hay vómitos.
+2. Reposo, rodillas flexionadas.
+3. Evacuación urgente: si se perfora hay peritonitis.
+4. Sin evacuación posible: reposo, hidratación y vigilancia estrecha de constantes.
+## Heridas abdominales
+Evisceración (asoman órganos): cubre con un paño húmedo estéril o limpio, no los reintroduzcas, rodillas flexionadas, sin comida ni bebida. Objeto clavado: no lo quites.
