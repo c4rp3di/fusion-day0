@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.StatFs
 import android.provider.OpenableColumns
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
@@ -73,46 +74,81 @@ class ModelStore(private val context: Context) {
         }
     }
 
-    /** Descarga por HTTP(S) con reanudación (Range). */
-    suspend fun download(urlStr: String, fileName: String?, onProgress: (Long, Long) -> Unit): Result<String> =
+    data class DlState(val name: String = "", val done: Long = 0, val total: Long = -1, val running: Boolean = false, val msg: String = "")
+    val dl = kotlinx.coroutines.flow.MutableStateFlow(DlState())
+    private var dlJob: kotlinx.coroutines.Job? = null
+
+    /** Lanza la descarga en el ámbito de la aplicación: sigue aunque salgas de la pantalla. */
+    fun startDownload(scope: kotlinx.coroutines.CoroutineScope, url: String, fileName: String?, token: String) {
+        if (dl.value.running) return
+        val shown = (fileName ?: url.substringAfterLast('/')).ifBlank { "modelo" }
+        dl.value = DlState(shown, 0, -1, true, "Conectando…")
+        dlJob = scope.launch {
+            val r = download(url, fileName, token) { d, t -> dl.value = DlState(shown, d, t, true, "") }
+            dl.value = DlState(shown, 0, -1, false, r.fold({ "Descargado: $it" }, { "Error: ${it.message}" }))
+        }
+    }
+
+    fun cancelDownload() {
+        dlJob?.cancel()
+        dl.value = DlState(dl.value.name, 0, -1, false, "Pausado (se reanuda al volver a pulsar descargar)")
+    }
+
+    /** Descarga HTTP(S) con reanudación (Range). El token solo viaja a huggingface.co. */
+    suspend fun download(urlStr: String, fileName: String?, token: String, onProgress: (Long, Long) -> Unit): Result<String> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val u = URL(urlStr)
+                var u = URL(urlStr)
                 val name = (fileName?.takeIf { it.isNotBlank() } ?: u.path.substringAfterLast('/').ifBlank { "modelo.bin" })
                     .replace(Regex("[^A-Za-z0-9._-]"), "_")
                 val out = File(dir, name)
                 val tmp = File(dir, "$name.part")
                 var have = if (tmp.exists()) tmp.length() else 0L
-                var conn = u.openConnection() as HttpURLConnection
-                conn.connectTimeout = 20_000
-                conn.readTimeout = 30_000
-                conn.instanceFollowRedirects = true
-                if (have > 0) conn.setRequestProperty("Range", "bytes=$have-")
-                conn.connect()
-                val code = conn.responseCode
-                if (code == 416) { // ya completo
-                    tmp.renameTo(out); return@runCatching name
+                var conn: HttpURLConnection? = null
+                var hops = 0
+                while (true) {
+                    val c = u.openConnection() as HttpURLConnection
+                    c.connectTimeout = 20_000
+                    c.readTimeout = 30_000
+                    c.instanceFollowRedirects = false
+                    c.setRequestProperty("User-Agent", "Day0/1.0")
+                    if (token.isNotBlank() && (u.host == "huggingface.co" || u.host.endsWith(".huggingface.co")))
+                        c.setRequestProperty("Authorization", "Bearer $token")
+                    if (have > 0) c.setRequestProperty("Range", "bytes=$have-")
+                    c.connect()
+                    val code = c.responseCode
+                    if (code in 300..399 && hops++ < 6) {
+                        val loc = c.getHeaderField("Location") ?: error("Redirección inválida")
+                        u = URL(u, loc); c.disconnect(); continue
+                    }
+                    if (code == 416) { c.disconnect(); tmp.renameTo(out); return@runCatching name }
+                    if (code == 401 || code == 403) { c.disconnect(); error("Acceso denegado (HTTP $code): modelo restringido; añade tu token de Hugging Face y acepta la licencia en su web") }
+                    if (code !in 200..299) { c.disconnect(); error("HTTP $code") }
+                    conn = c
+                    break
                 }
-                if (code !in 200..299) error("HTTP $code")
-                val partial = code == 206
+                val c = conn!!
+                val partial = c.responseCode == 206
                 if (!partial) have = 0L
-                val len = conn.contentLengthLong
+                val len = c.contentLengthLong
                 val total = if (len > 0) len + have else -1L
-                if (total > 0 && total - have > freeBytes() - 200_000_000L) error("Espacio insuficiente")
-                conn.inputStream.use { input ->
+                if (total > 0 && total - have > freeBytes() - 200_000_000L) { c.disconnect(); error("Espacio insuficiente") }
+                c.inputStream.use { input ->
                     FileOutputStream(tmp, partial).use { os ->
                         val buf = ByteArray(1 shl 18)
                         var done = have
+                        var lastUi = 0L
                         while (true) {
                             val n = input.read(buf)
                             if (n < 0) break
                             os.write(buf, 0, n)
                             done += n
-                            onProgress(done, total)
+                            val now = System.currentTimeMillis()
+                            if (now - lastUi > 400) { lastUi = now; onProgress(done, total) }
                         }
                     }
                 }
-                conn.disconnect()
+                c.disconnect()
                 if (out.exists()) out.delete()
                 if (!tmp.renameTo(out)) error("No se pudo finalizar la descarga")
                 name
