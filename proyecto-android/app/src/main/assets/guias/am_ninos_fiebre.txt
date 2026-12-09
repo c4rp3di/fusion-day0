@@ -1,0 +1,14 @@
+# Fiebre y enfermedades en niños
+@cat: Medicina sin hospital
+@tags: nino, bebe, fiebre, convulsion febril, deshidratacion, lactante
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+1. Fiebre: temperatura mayor de 38 grados. Ropa ligera, líquidos, reposo.
+2. Antitérmico (paracetamol o ibuprofeno) solo según peso y prospecto. Ibuprofeno no en menores de 3 meses ni en deshidratación; la aspirina no se da a niños.
+3. Lactancia: sigue dando el pecho. Rehidratación con suero oral en sorbos.
+4. Convulsión febril: protege de golpes, de lado, mide el tiempo (suele durar menos de 5 minutos).
+## Signos de alarma: evacuación
+Menor de 3 meses con fiebre, manchas que no desaparecen al presionar con un vaso, rigidez de nuca, somnolencia o irritabilidad extrema, respiración difícil, vómitos persistentes, orina escasa, fiebre más de 5 días.
+## Deshidratación
+Boca seca, llanto sin lágrimas, pañales secos, ojos o fontanela hundidos.
