@@ -1,0 +1,12 @@
+# Lesiones oculares
+@cat: Medicina sin hospital
+@tags: ojo, ojos, cuerpo extrano, quimico, vision, arenilla
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+1. Cuerpo extraño: no frotes. Lava con agua limpia o suero. Parpadea y tira del párpado superior sobre el inferior.
+2. Químico (cal, lejía, ácido): lava de inmediato abundante agua durante 20 a 30 minutos, con el ojo abierto, desde el lado de la nariz hacia fuera.
+3. Objeto clavado: no lo retires. Protege con un cono de cartón o vaso sin presionar y tapa ambos ojos para evitar movimientos.
+4. Corte del globo ocular: no presiones; cubre con protección rígida.
+5. Pérdida de visión súbita, visión doble o dolor intenso: evacuación.
+6. Conjuntivitis (ojo rojo con legañas): lavado con agua hervida y enfriada, manos limpias y toallas aparte.
