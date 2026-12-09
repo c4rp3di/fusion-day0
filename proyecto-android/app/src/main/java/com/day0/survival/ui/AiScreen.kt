@@ -94,6 +94,11 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
         if (q.isBlank()) return
         input = ""
         scope.launch {
+            if (ai.loadedModel.isEmpty() && s.activeModel.isNotBlank()) {
+                info = "Cargando ${s.activeModel}…"
+                val r = ai.loadModel(s.activeModel, s.llamaCtx)
+                info = if (r.isSuccess) "Modelo cargado" else "Error: ${r.exceptionOrNull()?.message}"
+            }
             ai.ask(q, liveCtx(), s.chatTemplate, s.llmMaxTokens, batt.pct in 0..9 && !batt.charging)
         }
     }
@@ -101,6 +106,7 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
     Page("IA local", null) {
         Panel("Motor") {
             Text(label, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            if (label.contains("sin LLM")) Text("⚠ Ahora mismo NO hay modelo cargado: solo busco en las guías, sin memoria ni razonamiento." + (if (s.activeModel.isNotBlank()) " Se cargará ${s.activeModel} al enviar tu próxima pregunta." else " Carga uno en el gestor."), color = Color(0xFFFFB300), fontSize = 13.sp)
             if (ai.loadedModel.isEmpty()) Hint("Sin modelo cargado: respondo con búsqueda inteligente en las guías offline. Carga un modelo (GGUF o MediaPipe .task/.bin) para respuestas redactadas.")
             if (err.isNotEmpty()) Text("⚠ $err", color = Color(0xFFFF8A65), fontSize = 12.sp)
             Small(if (showModels) "Ocultar gestor de modelos" else "Gestor de modelos") { showModels = !showModels; models = app.models.list() }
