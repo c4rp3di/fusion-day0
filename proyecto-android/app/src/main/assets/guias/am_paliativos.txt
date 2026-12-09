@@ -1,0 +1,19 @@
+# Final de la vida y manejo de fallecidos
+@cat: Medicina sin hospital
+@tags: muerte, fallecido, cadaver, paliativos, entierro, duelo
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Acompañamiento
+Alivia dolor, sed y disnea, mantén limpieza y confort, habla con calma y permanece presente.
+## Constatar una muerte
+Sin respiración ni pulso durante al menos 5 minutos, pupilas dilatadas y sin respuesta. No lo concluyas en hipotermia o ahogamiento sin recalentar.
+## Cuidado del cuerpo
+1. Guantes y lavado de manos.
+2. Anota nombre, fecha, hora, lugar y causa probable.
+3. Cubre y mantén en lugar fresco y ventilado.
+4. En epidemias, evita el contacto directo y desinfecta con lejía diluida.
+## Enterramiento (si no hay servicios)
+Al menos 1,5 m de profundidad, a más de 30 m de fuentes de agua y lejos de cauces, marcado y registrado con coordenadas.
+## Duelo
+Permite el duelo, despídete de forma sencilla, y vigila a los más afectados.
