@@ -1,0 +1,15 @@
+# Mordeduras de animales, rabia y tétanos
+@cat: Medicina sin hospital
+@tags: rabia, mordedura, tetanos, perro, murcielago, botulismo, animal
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Mordedura o arañazo
+1. Lava con jabón y agua abundante durante 15 minutos. Antiséptico.
+2. No cierres la herida. Cúbrela.
+3. Observa al animal si es doméstico (10 días).
+4. Murciélago, zorro, perro o gato desconocidos: riesgo de rabia. Busca vacunación urgente; la rabia es mortal cuando aparecen los síntomas.
+## Tétanos
+Rigidez de mandíbula, espasmos y dolor de cuello tras una herida. Urgencia. La prevención es la vacuna y la limpieza de heridas.
+## Botulismo
+Visión doble, párpados caídos, dificultad para hablar y tragar tras comer conservas caseras. Urgencia: evacuación.
