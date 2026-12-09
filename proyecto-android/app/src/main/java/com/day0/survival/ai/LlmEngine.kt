@@ -83,7 +83,7 @@ class LlamaEngine(private val ctxSize: () -> Int) : LlmEngine {
         runCatching {
             if (!available) error("La librería nativa llama.cpp no está compilada (day0.llama=false)")
             close()
-            val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 6)
+            val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
             handle = nativeLoad(path, ctxSize(), threads)
             if (handle == 0L) error("llama.cpp no pudo cargar el modelo (¿formato GGUF válido? ¿memoria suficiente?)")
         }
