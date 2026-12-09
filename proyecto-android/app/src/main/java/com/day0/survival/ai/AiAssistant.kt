@@ -100,7 +100,7 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
     fun clear() { messages.value = emptyList() }
 
     private fun systemPrompt(live: LiveContext): String =
-        "Eres Day0, asistente de supervivencia offline. Responde en español, breve, claro y en pasos numerados. " +
+        "Eres Day0, asistente de supervivencia offline. Recuerdas la conversación anterior. Responde en español, breve, claro y, si es un procedimiento, en pasos numerados. Si el usuario solo conversa, responde con naturalidad. " +
             "Usa SOLO los datos de referencia si son relevantes. Si hay riesgo vital, di primero que llamen a emergencias si pueden. " +
             "No inventes dosis de medicamentos. Si no sabes algo, dilo. Contexto: ${live.asText()}"
 
@@ -143,14 +143,30 @@ class AiAssistant(private val context: Context, private val store: ModelStore) {
             if (eng == null || !eng.isLoaded || lowPowerBlock) {
                 val note = if (lowPowerBlock && eng?.isLoaded == true)
                     "⚡ Batería baja: respondo sin el modelo para ahorrar energía.\n\n" else ""
-                messages.value = messages.value + ChatMsg(false, note + kbAnswer(question), "KB")
+                val why = if (eng == null || !eng.isLoaded) "ℹ️ No hay ningún modelo cargado, por eso solo busco en las guías (sin memoria ni razonamiento). Carga uno en IA → Gestor de modelos.\n\n" else ""
+                messages.value = messages.value + ChatMsg(false, why + note + kbAnswer(question), "KB")
                 return
             }
-            val hits: List<KbHit> = Kb.search(question, 2)
-            step("Guías consultadas: " + (if (hits.isEmpty()) "ninguna relevante" else hits.joinToString(" · ") { it.doc.title }), "Preparando el prompt…")
-            val ref = hits.joinToString("\n---\n") { "[${it.doc.title}] ${it.passage.take(650)}" }
-            val user = (if (ref.isNotBlank()) "Datos de referencia:\n$ref\n\n" else "") + "Pregunta: $question"
-            val prompt = template.wrap(systemPrompt(live0), user)
+            // Historial reciente (memoria de la conversación), recortado al presupuesto de contexto
+            val prevMsgs = messages.value.dropLast(1).filter { !(it.engine == "KB") && !it.text.startsWith("📚") }
+            val budget = if (eng is MediaPipeEngine) 800 else 1800
+            val hist = ArrayList<Pair<Boolean, String>>()
+            var used = 0
+            for (m in prevMsgs.asReversed().take(8)) {
+                val t = m.text.replace("\n\n(⏹ cancelado)", "").trim().take(if (m.fromUser) 300 else 550)
+                if (t.isBlank()) continue
+                if (used + t.length > budget) break
+                used += t.length
+                hist.add(0, Pair(m.fromUser, t))
+            }
+            while (hist.isNotEmpty() && !hist.first().first) hist.removeAt(0) // debe empezar por el usuario
+            val lastUser = prevMsgs.lastOrNull { it.fromUser }?.text ?: ""
+            val searchQ = if (question.length < 40 && lastUser.isNotBlank()) "$lastUser $question" else question
+            val hits: List<KbHit> = Kb.search(searchQ, 2)
+            step("Memoria: ${hist.size} mensajes previos · Guías consultadas: " + (if (hits.isEmpty()) "ninguna relevante" else hits.joinToString(" · ") { it.doc.title }), "Preparando el prompt…")
+            val ref = hits.joinToString("\n---\n") { "[${it.doc.title}] ${it.passage.take(550)}" }
+            val user = (if (ref.isNotBlank()) "Datos de referencia (úsalos solo si vienen al caso):\n$ref\n\n" else "") + "Pregunta: $question"
+            val prompt = template.wrapChat(systemPrompt(live0), hist, user)
             step("Prompt de ~${prompt.length / 3} tokens (${prompt.length} caracteres) enviado a $activeName", "Procesando el prompt (la CPU está leyendo todo el texto)…")
 
             var pieces = 0
