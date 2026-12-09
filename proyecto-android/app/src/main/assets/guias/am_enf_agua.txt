@@ -1,0 +1,19 @@
+# Enfermedades del agua y alimentos: cólera, tifus, hepatitis
+@cat: Medicina sin hospital
+@tags: colera, tifus, hepatitis, disenteria, diarrea, agua contaminada, giardia
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Reconocer
+1. Diarrea acuosa muy abundante, vómitos y sed intensa: posible cólera. Peligro por deshidratación rápida.
+2. Diarrea con sangre y fiebre: disentería.
+3. Fiebre alta y sostenida con malestar: tifus o paratifus.
+4. Ojos y piel amarillos, orina oscura: hepatitis.
+## Qué hacer
+1. Rehidratación con suero oral continua: bebe tanto como pierdes, en sorbos frecuentes.
+2. Come comida blanda en cuanto puedas.
+3. Aísla al enfermo y lava manos con jabón. Desinfecta superficies y heces con lejía diluida.
+4. No contaminar el agua: letrina lejos.
+5. Antibióticos solo con indicación.
+## Evacuar
+Si no puede beber, está somnoliento, tiene sangre o fiebre alta.
