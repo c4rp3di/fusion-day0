@@ -74,7 +74,11 @@ object Hf {
             val sib = o.optJSONArray("siblings") ?: JSONArray()
             (0 until sib.length()).map { sib.getJSONObject(it) }
                 .map { HfFile(it.optString("rfilename"), it.optLong("size", -1L)) }
-                .filter { f -> val n = f.name.lowercase(); n.endsWith(".gguf") || n.endsWith(".task") || n.endsWith(".tflite") }
+                .filter { f ->
+                    val n = f.name.lowercase()
+                    n.endsWith(".gguf") || n.endsWith(".task") || n.endsWith(".tflite") ||
+                        ((n.endsWith(".txt") || n.endsWith(".csv")) && !n.contains("readme") && !n.contains("license") && f.size in 0..2_000_000L)
+                }
                 .sortedBy { it.size }
         }
     }
