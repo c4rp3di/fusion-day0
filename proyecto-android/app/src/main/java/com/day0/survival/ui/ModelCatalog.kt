@@ -56,8 +56,15 @@ fun ModelDownloader(vm: MainViewModel, onChanged: () -> Unit) {
     Panel("Catálogo recomendado (GGUF · llama.cpp)") {
         Hint("Cuantizados Q4_K_M, repositorios públicos de Hugging Face. Con wifi y batería cargada. Un 3B va bien en móviles de 12 GB de RAM.")
         for (m in Hf.catalog) {
-            Small("⬇ ${m.label} · ~${m.approxMb} MB", Modifier.fillMaxWidth()) {
-                app.models.startDownload(app.appScope, Hf.resolveUrl(m.repo, m.file), m.file, s.hfToken)
+            Small((if (m.file.isEmpty()) "📂 " else "⬇ ") + "${m.label} · ~${m.approxMb} MB", Modifier.fillMaxWidth()) {
+                if (m.file.isEmpty()) {
+                    openRepo = m.repo; repoInput = m.repo; msg = "Cargando archivos…"
+                    scope.launch {
+                        val f = Hf.files(m.repo, s.hfToken)
+                        repoFiles = f.getOrDefault(emptyList())
+                        msg = f.exceptionOrNull()?.message ?: if (repoFiles.isEmpty()) "Sin archivos compatibles en ${m.repo}" else "Elige un archivo en «Buscar en Hugging Face» (más abajo)."
+                    }
+                } else app.models.startDownload(app.appScope, Hf.resolveUrl(m.repo, m.file), m.file, s.hfToken)
             }
             Hint(m.note)
         }
