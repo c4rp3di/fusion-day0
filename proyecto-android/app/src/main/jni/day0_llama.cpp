@@ -50,7 +50,6 @@ Java_com_day0_survival_ai_LlamaEngine_nativeLoad(JNIEnv *env, jobject /*thiz*/, 
     if (!g_backend_init) { llama_backend_init(); g_backend_init = true; }
     const char *path = env->GetStringUTFChars(jpath, nullptr);
     llama_model_params mp = llama_model_default_params();
-    mp.use_mmap = true;
     llama_model *model = llama_model_load_from_file(path, mp);
     env->ReleaseStringUTFChars(jpath, path);
     if (!model) { LOGE("no se pudo cargar el modelo"); return 0; }
