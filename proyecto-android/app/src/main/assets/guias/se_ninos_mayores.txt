@@ -1,0 +1,10 @@
+# Cuidar a niños, mayores y personas con discapacidad en una crisis
+@cat: Comunidad
+@tags: ninos, mayores, discapacidad, dependientes, cuidados, grupos vulnerables
+@urgent: false
+1. Anota medicación, alergias y necesidades de cada persona vulnerable.
+2. Niños: rutinas, juegos, explica con verdad, agua y comida por su peso, abrigo y vigilancia.
+3. Mayores: hidratación, abrigo, medicación a su hora, movilidad y compañía.
+4. Discapacidad: ayudas técnicas y repuestos (pilas, sondas, material), formas de comunicar y evacuar.
+5. Designa un responsable para cada persona dependiente.
+6. En evacuaciones, apunta el plan para cada uno y qué llevar.
