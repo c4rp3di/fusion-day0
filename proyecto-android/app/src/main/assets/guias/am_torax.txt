@@ -1,0 +1,16 @@
+# Tórax: heridas penetrantes y neumotórax
+@cat: Medicina sin hospital
+@tags: torax, pulmon, neumotorax, herida pecho, succion, costillas, disnea
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Herida abierta en el pecho que "sorbe" aire
+1. Cubre con un plástico o envoltorio limpio y fija con cinta por tres lados, dejando un lado libre (válvula).
+2. Posición semisentada hacia el lado herido si respira mejor.
+3. Vigila: si empeora, abre el sello un instante para que salga el aire.
+## Neumotórax a tensión (urgencia)
+Falta de aire que crece, labios azulados, pulso rápido, un lado del tórax sin movimiento, tráquea desplazada, venas del cuello hinchadas.
+1. Si hay herida sellada, quita el sello para liberar aire.
+2. La descompresión con aguja solo debe hacerla personal entrenado.
+## Otros
+Costillas rotas: ver fracturas. Objeto clavado en el tórax: no lo quites, inmovilízalo con apósitos alrededor.
