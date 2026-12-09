@@ -1,0 +1,23 @@
+# Evaluar a un herido o enfermo (ABCDE y SAMPLE)
+@cat: Medicina sin hospital
+@tags: evaluacion, abcde, sample, constantes, paciente, triage, exploracion
+@urgent: true
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+Evaluar de forma ordenada evita pasar por alto lo que mata antes. Repite la evaluación cada pocos minutos al principio.
+## Primaria (ABCDE)
+1. Seguridad: ¿es seguro para ti y para el paciente?
+2. Respuesta (AVPU): alerta, responde a la voz, responde al dolor, no responde.
+3. A, vía aérea: ¿habla o respira sin ruidos? Si no, abre la vía aérea.
+4. B, respiración: cuenta respiraciones en 30 s y multiplica por 2 (normal adulto 12 a 20). Mira si el tórax sube por igual. Busca heridas en el tórax.
+5. C, circulación: busca y controla hemorragias graves. Pulso en la muñeca (normal 60 a 100), piel (fría, pálida y sudorosa indica shock), relleno capilar (más de 2 s es malo).
+6. D, neurológico: consciencia, pupilas, mueve y siente brazos y piernas.
+7. E, exposición: desnuda lo necesario para ver heridas y evita que se enfríe.
+## Secundaria (de cabeza a pies)
+Palpa con suavidad cabeza, cuello, tórax, abdomen, pelvis, espalda (en bloque si hay sospecha de columna), brazos y piernas. Pregunta por dolor, hormigueo y debilidad.
+## Historia SAMPLE
+Síntomas, Alergias, Medicación, Patologías previas, Última comida o bebida, Eventos previos (qué pasó).
+## Registro
+Anota hora, constantes y lo que haces cada 15 a 60 minutos. Day0 tiene Salud → Constantes para ello.
+## Alarma
+Respiración menor de 8 o mayor de 30, pulso menor de 50 o mayor de 120 en reposo, confusión, piel moteada, orina muy escasa.
