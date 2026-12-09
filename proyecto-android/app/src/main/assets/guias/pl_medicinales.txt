@@ -1,0 +1,15 @@
+# Plantas de uso externo y remedios ligeros (con prudencia)
+@cat: Plantas
+@tags: medicinal, llanten, manzanilla, tomillo, sauce, carbon, miel, remedios, hierbas
+@urgent: false
+Son ayudas ligeras. No sustituyen un diagnóstico ni tratan infecciones graves.
+1. Llantén: hojas machacadas sobre picaduras y rozaduras.
+2. Manzanilla: infusión para el estómago o enjuague ocular suave (con agua hervida y filtrada).
+3. Tomillo y orégano: infusión para tos y garganta; aroma antiséptico leve.
+4. Corteza de sauce: contiene salicina, parecida a la aspirina; no en niños, embarazadas ni alérgicos a la aspirina.
+5. Miel: sobre heridas superficiales (mejor de uso médico) y para la tos en mayores de un año.
+6. Carbón vegetal: filtro de agua; no es antídoto garantizado.
+7. Aloe vera: quemaduras solares leves.
+8. Jengibre: náuseas.
+## Evita
+Hierbas de efecto potente sin conocimiento y combinar con medicación, y nunca para sustituir un tratamiento necesario.
