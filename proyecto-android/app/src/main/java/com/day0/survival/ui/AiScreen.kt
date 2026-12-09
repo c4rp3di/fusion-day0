@@ -46,6 +46,9 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
     val busy by ai.busy.collectAsStateWithLifecycle()
     val label by ai.engineLabel.collectAsStateWithLifecycle()
     val err by ai.lastError.collectAsStateWithLifecycle()
+    val live by ai.live.collectAsStateWithLifecycle()
+    val tick by rememberNow(500L)
+    var openMsgs by remember { mutableStateOf(setOf<Long>()) }
     val pos by app.navigator.pos.collectAsStateWithLifecycle()
     val batt by app.power.battery.collectAsStateWithLifecycle()
     val alerts by app.alertEngine.alerts.collectAsStateWithLifecycle()
@@ -72,7 +75,7 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
         }
     }
 
-    fun live(): LiveContext {
+    fun liveCtx(): LiveContext {
         val now = System.currentTimeMillis()
         val sun = if (pos != null) Astro.sunTimes(pos!!.lat, pos!!.lon, now) else null
         val sum = wx.firstOrNull { it.source == "API" }?.raw?.takeIf { it.isNotEmpty() }?.let { WeatherService.summarize(it) }
@@ -91,7 +94,7 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
         if (q.isBlank()) return
         input = ""
         scope.launch {
-            ai.ask(q, live(), s.chatTemplate, s.llmMaxTokens, batt.pct in 0..9 && !batt.charging)
+            ai.ask(q, liveCtx(), s.chatTemplate, s.llmMaxTokens, batt.pct in 0..9 && !batt.charging)
         }
     }
 
@@ -163,12 +166,52 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
                 ) {
                     Text(if (m.fromUser) "Tú" else "Day0 · ${m.engine}", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
                     Text(m.text, fontSize = 14.sp)
-                    if (!m.fromUser) Small("🔊 Leer") { app.speaker.speak(m.text) }
+                    if (!m.fromUser) RowSpace {
+                        Small("🔊 Leer") { app.speaker.speak(m.text) }
+                        if (m.thinking.isNotBlank() || m.trace.isNotBlank()) Small(if (m.ts in openMsgs) "Ocultar pensamiento" else "💭 Ver pensamiento") {
+                            openMsgs = if (m.ts in openMsgs) openMsgs - m.ts else openMsgs + m.ts
+                        }
+                    }
+                    if (!m.fromUser && m.ts in openMsgs) {
+                        if (m.thinking.isNotBlank()) {
+                            Text("💭 Razonamiento del modelo", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                            Text(m.thinking, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (m.trace.isNotBlank()) {
+                            Text("🔎 Qué hizo Day0", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                            Text(m.trace, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (m.stats.isNotBlank()) Hint(m.stats)
+                    }
                 }
             }
-            if (busy) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CircularProgressIndicator(Modifier.padding(4.dp), strokeWidth = 2.dp)
-                Text("Pensando… (en móvil puede tardar)", fontSize = 13.sp)
+            if (busy || live.active) {
+                val el = ((tick - live.startedAt) / 1000).coerceAtLeast(0)
+                Column(
+                    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp)).padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CircularProgressIndicator(Modifier.padding(2.dp), strokeWidth = 2.dp)
+                        Text(live.phase.ifBlank { "Trabajando…" } + "  ·  ${el} s", fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    }
+                    if (live.pieces > 0 && live.firstTokenAt > 0 && tick > live.firstTokenAt) {
+                        val rate = live.pieces / ((tick - live.firstTokenAt) / 1000.0).coerceAtLeast(0.5)
+                        Hint("${live.pieces} piezas generadas · " + String.format(java.util.Locale.US, "%.1f", rate) + " piezas/s ✔ el modelo está generando")
+                    } else if (live.firstTokenAt == 0L && el > 15) {
+                        Hint("Aún sin primer token: el modelo sigue leyendo el prompt. Con un 3B puede tardar 1-2 min. Si pasan 5 min sin cambios, cancela.")
+                    }
+                    if (live.thinking.isNotBlank()) {
+                        Text("💭 Pensando…", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(live.thinking.takeLast(600), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (live.answer.isNotBlank()) {
+                        Text("Respuesta en directo", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(live.answer, fontSize = 14.sp)
+                    }
+                    live.trace.forEach { Text(it, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    Small("⏹ Cancelar") { ai.cancel() }
+                }
             }
             Field(input, { input = it }, "Escribe tu pregunta", singleLine = false)
             RowSpace {
