@@ -47,6 +47,57 @@ enum class ChatTemplate(val label: String) {
         PLAIN -> "$system\n\nPregunta: $user\nRespuesta:"
     }
 
+
+    /** Prompt multi-turno: incluye el historial (true = usuario) y la pregunta actual. */
+    fun wrapChat(system: String, history: List<Pair<Boolean, String>>, user: String): String {
+        val turns = history + Pair(true, user)
+        val sb = StringBuilder()
+        when (this) {
+            GEMMA -> {
+                var first = true
+                for ((isUser, t) in turns) {
+                    if (isUser) {
+                        sb.append("<start_of_turn>user\n")
+                        if (first) { sb.append(system).append("\n\n"); first = false }
+                        sb.append(t).append("<end_of_turn>\n")
+                    } else sb.append("<start_of_turn>model\n").append(t).append("<end_of_turn>\n")
+                }
+                sb.append("<start_of_turn>model\n")
+            }
+            CHATML -> {
+                sb.append("<|im_start|>system\n").append(system).append("<|im_end|>\n")
+                for ((isUser, t) in turns) sb.append("<|im_start|>").append(if (isUser) "user" else "assistant").append("\n").append(t).append("<|im_end|>\n")
+                sb.append("<|im_start|>assistant\n")
+            }
+            LLAMA3 -> {
+                sb.append("<|start_header_id|>system<|end_header_id|>\n\n").append(system).append("<|eot_id|>")
+                for ((isUser, t) in turns) sb.append("<|start_header_id|>").append(if (isUser) "user" else "assistant").append("<|end_header_id|>\n\n").append(t).append("<|eot_id|>")
+                sb.append("<|start_header_id|>assistant<|end_header_id|>\n\n")
+            }
+            PHI3 -> {
+                sb.append("<|system|>\n").append(system).append("<|end|>\n")
+                for ((isUser, t) in turns) sb.append(if (isUser) "<|user|>\n" else "<|assistant|>\n").append(t).append("<|end|>\n")
+                sb.append("<|assistant|>\n")
+            }
+            MISTRAL -> {
+                var first = true
+                for ((isUser, t) in turns) {
+                    if (isUser) {
+                        sb.append("[INST] ")
+                        if (first) { sb.append(system).append("\n\n"); first = false }
+                        sb.append(t).append(" [/INST]")
+                    } else sb.append(" ").append(t).append("</s>")
+                }
+            }
+            PLAIN -> {
+                sb.append(system).append("\n\n")
+                for ((isUser, t) in turns) sb.append(if (isUser) "Pregunta: " else "Respuesta: ").append(t).append("\n")
+                sb.append("Respuesta:")
+            }
+        }
+        return sb.toString()
+    }
+
     companion object {
         fun from(name: String?): ChatTemplate = values().firstOrNull { it.name == name } ?: GEMMA
 
