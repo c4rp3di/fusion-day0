@@ -1,0 +1,17 @@
+# Plantas comestibles fáciles y seguras (zona templada)
+@cat: Plantas
+@tags: comestibles, ortiga, diente de leon, llanten, malva, bellota, mora, castana, silvestre
+@urgent: false
+Recoge lejos de carreteras, vertidos, cultivos tratados y zonas donde orinen animales. Lava, y cuando haya duda, cocina.
+1. Ortiga (Urtica): hojas jóvenes hervidas 2 minutos pierden el picor. Rica en hierro y proteínas.
+2. Diente de león: hojas, flores y raíz; hojas amargas mejores cocidas.
+3. Llantén: hojas tiernas y semillas; también uso externo en picaduras.
+4. Malva: hojas, flores y frutos en ensalada.
+5. Bellotas: se pelan y se lixivian con agua varias veces (o hervir y cambiar el agua) hasta quitar el amargor por los taninos; luego se tuestan o muelen.
+6. Moras, frambuesas, zarzamora: frutos reconocibles. Evita cualquier baya que no reconozcas.
+7. Castañas y avellanas: bien tostadas o cocidas.
+8. Piñones y nueces.
+9. Berros: solo de aguas limpias y cocidos si hay riesgo de parásitos.
+10. Cardos y alcachofas silvestres: tallos y corazones.
+## Antes de comer
+Reconocimiento seguro, pruebas pequeñas, cocinado, un solo tipo nuevo cada vez, y espera horas para ver reacción.
