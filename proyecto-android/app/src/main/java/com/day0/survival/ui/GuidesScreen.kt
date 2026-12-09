@@ -148,7 +148,7 @@ fun GuideReaderScreen(vm: MainViewModel, nav: NavState) {
 @Composable
 fun FirstAidScreen(vm: MainViewModel, nav: NavState) {
     val ctx = LocalContext.current
-    val docs = remember { Kb.byCategory("Primeros auxilios").sortedWith(compareByDescending<KbDoc> { it.urgent }.thenBy { it.title }) }
+    val docs = remember { (Kb.byCategory("Primeros auxilios") + Kb.byCategory("Medicina sin hospital")).sortedWith(compareByDescending<KbDoc> { it.urgent }.thenBy { it.title }) }
     var q by remember { mutableStateOf("") }
     Page("Primeros auxilios", { nav.back() }) {
         Panel("En una emergencia", Color(0xFFFF5252)) {
@@ -159,8 +159,8 @@ fun FirstAidScreen(vm: MainViewModel, nav: NavState) {
             }
         }
         Field(q, { q = it }, "Buscar (quemadura, picadura, ahogo…)")
-        val list = if (q.isBlank()) docs else Kb.search(q, 20).map { it.doc }.filter { it.category == "Primeros auxilios" }
-        Panel("Protocolos (con voz y pasos)") { list.forEach { d ->
+        val list = if (q.isBlank()) docs else Kb.search(q, 20).map { it.doc }.filter { it.category == "Primeros auxilios" || it.category == "Medicina sin hospital" }
+        Panel("Protocolos y medicina sin hospital (con voz y pasos)") { list.forEach { d ->
             Column(Modifier.fillMaxWidth().clickable { nav.go(Dest.GUIDE, d.id) }.padding(vertical = 7.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (d.urgent) Badge2("URGENTE", Color(0xFFFF5252))
