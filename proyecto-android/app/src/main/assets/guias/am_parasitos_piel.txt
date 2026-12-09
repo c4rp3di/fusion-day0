@@ -1,0 +1,16 @@
+# Piojos, sarna, ampollas y hongos
+@cat: Medicina sin hospital
+@tags: piojos, sarna, ampollas, pies, hongos, picor, chinches
+@urgent: false
+Solo para situaciones en las que NO hay acceso a atención médica profesional ni servicios de emergencia. Si puedes contactar con ellos o evacuar de forma segura, hazlo. No sustituye a la formación.
+
+## Piojos
+Peine de dientes finos con el pelo húmedo y acondicionador cada 3 días durante 2 semanas; ropa de cama a 60 grados o aislada 3 días.
+## Sarna
+Picor nocturno y surcos entre dedos, muñecas y axilas. Tratamiento específico (permetrina); lava ropa a 60 grados y trata a convivientes.
+## Ampollas en los pies
+No las revientes si son pequeñas. Si son grandes y dolorosas, pincha con aguja estéril en el borde y cubre. Calcetines secos, cuida el calzado.
+## Hongos
+Mantén la piel seca y ventilada, cambia calcetines a diario, no compartas toallas.
+## Chinches
+Revisa colchones, aspira y lava a 60 grados.
