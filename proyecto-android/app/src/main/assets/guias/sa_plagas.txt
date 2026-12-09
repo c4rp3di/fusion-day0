@@ -1,0 +1,11 @@
+# Control de plagas, moscas y roedores
+@cat: Saneamiento
+@tags: plagas, ratas, moscas, cucarachas, pulgas, mosquitos, roedores, higiene
+@urgent: false
+1. Basura y alimentos en recipientes cerrados, lejos de la vivienda.
+2. Elimina agua estancada: mosquitos.
+3. Letrinas cubiertas con tierra para evitar moscas.
+4. Tapa huecos y grietas; trampas para roedores; almacén elevado y cerrado.
+5. Lava manos tras tocar animales o basura.
+6. Mosquiteras y ropa que cubra en zonas de mosquitos.
+7. Ropa de cama aireada y lavada a menudo.
