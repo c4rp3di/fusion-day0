@@ -8,7 +8,6 @@ import java.io.FileInputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
-import kotlin.math.abs
 import kotlin.math.sqrt
 
 /** Frecuencia cardíaca por fotopletismografía (PPG) con la cámara trasera y el flash. */
@@ -88,8 +87,10 @@ class PpgProcessor {
 
 data class Prediction(val label: String, val score: Float)
 
-/** Clasificador TFLite con modelo importado por el usuario (plantas, setas, rocas, huellas...). */
-class TfliteClassifier(private val modelFile: File, private val labelsFile: File?) {
+enum class InputScale(val label: String) { ZERO_ONE("0 a 1"), MINUS_ONE_ONE("-1 a 1"), RAW_255("0 a 255") }
+
+/** Clasificador TFLite con modelo importado por el usuario (plantas, setas, insectos, reptiles…). */
+class TfliteClassifier(private val modelFile: File, private val labelsFile: File?, private val namesFile: File? = null) {
     private var interp: Interpreter? = null
     private var labels: List<String> = emptyList()
     private var inW = 224
@@ -97,32 +98,48 @@ class TfliteClassifier(private val modelFile: File, private val labelsFile: File
     private var inType = DataType.FLOAT32
     private var outType = DataType.FLOAT32
     private var outN = 0
-    var minusOneToOne = false
+    var scale = InputScale.ZERO_ONE
+    val isFloatInput: Boolean get() = inType == DataType.FLOAT32
+    val inputSize: String get() = "${inW}x$inH"
+    val classCount: Int get() = outN
 
     fun load(): Result<Unit> = runCatching {
         val ch = FileInputStream(modelFile).channel
         val buf = ch.map(FileChannel.MapMode.READ_ONLY, 0, ch.size())
         val opts = Interpreter.Options().apply { setNumThreads(3) }
-        val it = Interpreter(buf, opts)
-        interp = it
-        val shape = it.getInputTensor(0).shape() // [1, h, w, 3]
+        val ip = Interpreter(buf, opts)
+        interp = ip
+        val shape = ip.getInputTensor(0).shape() // [1, h, w, 3]
         inH = shape[1]; inW = shape[2]
-        inType = it.getInputTensor(0).dataType()
-        outType = it.getOutputTensor(0).dataType()
-        outN = it.getOutputTensor(0).shape().last()
+        inType = ip.getInputTensor(0).dataType()
+        outType = ip.getOutputTensor(0).dataType()
+        outN = ip.getOutputTensor(0).shape().last()
+        // nombres científicos opcionales (JSON con {"species": {id: nombre}}), como en Iris
+        val names: Map<String, String> = try {
+            val txt = namesFile?.takeIf { it.exists() }?.readText()
+            val o = if (txt != null) org.json.JSONObject(txt).optJSONObject("species") else null
+            if (o == null) emptyMap() else o.keys().asSequence().associateWith { k -> o.optString(k) }
+        } catch (_: Exception) { emptyMap() }
         labels = (labelsFile?.takeIf { it.exists() }?.readLines() ?: emptyList())
             .map { line ->
                 val t = line.trim()
                 // formato CSV "id,nombre" (p. ej. etiquetas de Google AIY) → nombre
                 val m = Regex("^\\d+\\s*,\\s*(.+)$").find(t)
-                (m?.groupValues?.get(1) ?: t).trim('"')
+                val base = (m?.groupValues?.get(1) ?: t).trim('"')
+                names[base] ?: base
             }
             .filter { it.isNotEmpty() && it.lowercase() != "id,name" }
+        // Iris espera valores 0-255 (la normalización va dentro del grafo)
+        if (modelFile.name.lowercase().startsWith("iris")) scale = InputScale.RAW_255
     }
 
     fun classify(bmp: Bitmap, top: Int = 3): List<Prediction> {
-        val it = interp ?: return emptyList()
-        val scaled = Bitmap.createScaledBitmap(bmp, inW, inH, true)
+        val ip = interp ?: return emptyList()
+        // recorte cuadrado central al 87,5 % (como en el entrenamiento de la mayoría de clasificadores)
+        val side = minOf(bmp.width, bmp.height)
+        val crop = (side * 0.875f).toInt().coerceAtLeast(8)
+        val sq = Bitmap.createBitmap(bmp, (bmp.width - crop) / 2, (bmp.height - crop) / 2, crop, crop)
+        val scaled = Bitmap.createScaledBitmap(sq, inW, inH, true)
         val bytes = if (inType == DataType.FLOAT32) 4 else 1
         val input = ByteBuffer.allocateDirect(inW * inH * 3 * bytes).order(ByteOrder.nativeOrder())
         val px = IntArray(inW * inH)
@@ -130,27 +147,27 @@ class TfliteClassifier(private val modelFile: File, private val labelsFile: File
         for (p in px) {
             val r = (p shr 16) and 0xFF; val g = (p shr 8) and 0xFF; val b = p and 0xFF
             if (inType == DataType.FLOAT32) {
-                if (minusOneToOne) { input.putFloat((r - 127.5f) / 127.5f); input.putFloat((g - 127.5f) / 127.5f); input.putFloat((b - 127.5f) / 127.5f) }
-                else { input.putFloat(r / 255f); input.putFloat(g / 255f); input.putFloat(b / 255f) }
+                when (scale) {
+                    InputScale.MINUS_ONE_ONE -> { input.putFloat((r - 127.5f) / 127.5f); input.putFloat((g - 127.5f) / 127.5f); input.putFloat((b - 127.5f) / 127.5f) }
+                    InputScale.RAW_255 -> { input.putFloat(r.toFloat()); input.putFloat(g.toFloat()); input.putFloat(b.toFloat()) }
+                    InputScale.ZERO_ONE -> { input.putFloat(r / 255f); input.putFloat(g / 255f); input.putFloat(b / 255f) }
+                }
             } else { input.put(r.toByte()); input.put(g.toByte()); input.put(b.toByte()) }
         }
         input.rewind()
         val scores = FloatArray(outN)
         if (outType == DataType.FLOAT32) {
             val out = Array(1) { FloatArray(outN) }
-            it.run(input, out)
+            ip.run(input, out)
             System.arraycopy(out[0], 0, scores, 0, outN)
         } else {
             val out = Array(1) { ByteArray(outN) }
-            it.run(input, out)
-            for (i in 0 until outN) scores[i] = (out[0][i].toInt() and 0xFF) / 255f
+            ip.run(input, out)
+            for (i in 0 until outN) scores[i] = (out[0][i].toInt() and 0xFF) / 256f
         }
         return scores.indices.sortedByDescending { scores[it] }.take(top)
             .map { Prediction(labels.getOrNull(it) ?: "clase $it", scores[it]) }
     }
 
     fun close() { try { interp?.close() } catch (_: Exception) { }; interp = null }
-
-    @Suppress("unused")
-    private fun absSafe(x: Float) = abs(x)
 }
