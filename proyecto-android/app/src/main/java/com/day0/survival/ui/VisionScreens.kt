@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.day0.survival.core.Fmt
 import com.day0.survival.data.InventoryItem
 import com.day0.survival.data.VitalEntry
+import com.day0.survival.vision.InputScale
 import com.day0.survival.vision.PpgProcessor
 import com.day0.survival.vision.Prediction
 import com.day0.survival.vision.TfliteClassifier
@@ -199,6 +200,26 @@ fun ScannerScreen(vm: MainViewModel, nav: NavState) {
 }
 
 // ---------------------------------------------------------------- Visión IA (TFLite)
+private data class VisionPack(val title: String, val note: String, val sizeMb: Int, val files: List<Pair<String, String>>)
+
+private const val HF_IRIS = "https://huggingface.co/brunopaiva15/iris/resolve/main/"
+private const val GH_SPECIES = "https://github.com/mlgraham/species-classifiers/releases/download/v0.1.0/"
+
+private val visionPacks = listOf(
+    VisionPack("🌿 Plantas · Iris 9 (recomendado)", "1.569 especies, 320 px. Licencia CC BY 4.0.", 10,
+        listOf(HF_IRIS + "plants.tflite" to "iris_plants.tflite", HF_IRIS + "labels.txt" to "iris_plants.txt", HF_IRIS + "model.json" to "iris_plants.json")),
+    VisionPack("🌿 Plantas · Google AIY (2.101 especies)", "iNaturalist, 224 px, int8. Apache-2.0.", 4,
+        listOf(GH_SPECIES + "plants_int8.tflite" to "aiy_plants.tflite", GH_SPECIES + "plants_labels.txt" to "aiy_plants.txt")),
+    VisionPack("🍄 Setas y hongos (NO para decidir si se comen)", "341 especies. Solo orientativo.", 3,
+        listOf(GH_SPECIES + "fungi_int8.tflite" to "hongos.tflite", GH_SPECIES + "fungi_labels.txt" to "hongos.txt")),
+    VisionPack("🐍 Reptiles y anfibios", "483 especies (serpientes, lagartos, ranas…).", 3,
+        listOf(GH_SPECIES + "herps_int8.tflite" to "reptiles.tflite", GH_SPECIES + "herps_labels.txt" to "reptiles.txt")),
+    VisionPack("🐞 Insectos", "1.022 especies (picaduras, plagas).", 4,
+        listOf(GH_SPECIES + "insects_int8.tflite" to "insectos.tflite", GH_SPECIES + "insects_labels.txt" to "insectos.txt")),
+    VisionPack("🕷️ Arácnidos", "153 especies (arañas, escorpiones, garrapatas).", 3,
+        listOf(GH_SPECIES + "arachnids_int8.tflite" to "aracnidos.tflite", GH_SPECIES + "arachnids_labels.txt" to "aracnidos.txt"))
+)
+
 @Composable
 fun VisionScreen(vm: MainViewModel, nav: NavState) {
     val app = vm.app
@@ -207,44 +228,80 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
     var classifier by remember { mutableStateOf<TfliteClassifier?>(null) }
     var preds by remember { mutableStateOf<List<Prediction>>(emptyList()) }
     var msg by remember { mutableStateOf("") }
-    var m11 by remember { mutableStateOf(false) }
+    var scaleSel by remember { mutableStateOf(InputScale.ZERO_ONE) }
     var last by remember { mutableStateOf(0L) }
     val scope = rememberCoroutineScope()
     val s by vm.settings.collectAsStateWithLifecycle()
+    val dl by app.models.dl.collectAsStateWithLifecycle()
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch {
-            val r = app.models.importFrom(uri) { _, _ -> }
-            msg = r.fold({ "Importado: $it" }, { "Error: ${it.message}" })
+    androidx.compose.runtime.LaunchedEffect(dl.running, dl.msg) { models = app.models.list().filter { it.kind == "TFLITE" } }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) scope.launch {
+            val out = ArrayList<String>()
+            for (u in uris) {
+                val r = app.models.importFrom(u) { _, _ -> }
+                out.add(r.fold({ "✓ $it" }, { "✗ ${it.message}" }))
+            }
+            msg = out.joinToString("\n")
             models = app.models.list().filter { it.kind == "TFLITE" }
         }
     }
     DisposableEffect(Unit) { onDispose { classifier?.close() } }
 
+    fun activate(name: String) {
+        classifier?.close()
+        val base = name.substringBeforeLast('.')
+        val stem = base.removeSuffix("_int8").removeSuffix("_float32")
+        val labels = listOf("$base.txt", "$base.csv", "${stem}_labels.txt", "$stem.txt", "labels.txt", "labels.csv").map { app.models.file(it) }.firstOrNull { it.exists() }
+        val names = listOf("$base.json", "model.json").map { app.models.file(it) }.firstOrNull { it.exists() }
+        val c = TfliteClassifier(app.models.file(name), labels, names)
+        val r = c.load()
+        if (r.isSuccess) {
+            classifier = c; chosen = name; scaleSel = c.scale
+            msg = "Modelo listo · entrada ${c.inputSize} · ${c.classCount} clases · " + (if (labels == null) "⚠ sin etiquetas (se mostrarán números)" else "etiquetas: ${labels.name}")
+            preds = emptyList()
+        } else {
+            classifier = null
+            val e = r.exceptionOrNull()?.message ?: ""
+            msg = "Error: $e" + if (e.contains("Didn't find op") || e.contains("version")) "\n→ Este modelo es más nuevo que el motor TFLite de la app. Usa uno de los modelos de la lista de arriba." else ""
+        }
+    }
+
     Page("Visión IA", { nav.back() }) {
         if (!s.mode.visionAllowed) Panel("Modo ${s.mode.label}", Color(0xFFFFB300)) { Text("La visión está desaconsejada en este modo para ahorrar batería. Puedes usarla igualmente.", fontSize = 13.sp) }
-        Panel("Cómo hacer que identifique plantas") {
-            Text("Day0 no trae un modelo de plantas dentro: necesita uno en formato TFLite más su lista de etiquetas.", fontSize = 13.sp)
-            Text("1) Consigue un clasificador de plantas TFLite (p. ej. «AIY Vision Classifier Plants V1», de Google, en Kaggle Models; o busca «plants tflite» en Hugging Face desde IA → Gestor de modelos con el filtro «Todos»).\n2) Consigue también su archivo de etiquetas (.txt o .csv) y deja el MISMO nombre que el modelo (planta.tflite + planta.txt) o llámalo labels.txt.\n3) Impórtalos aquí con «Importar modelo o etiquetas».\n4) Toca el modelo para activarlo y apunta a la planta.", fontSize = 13.sp)
-            Hint("Si los resultados salen en inglés o en latín, es normal. Revisa la guía «Identificar plantas con Visión IA» antes de fiarte.")
-            Small("Abrir gestor de modelos (IA)") { nav.go(Dest.AI) }
+
+        Panel("Descargar modelos de identificación") {
+            Hint("Con wifi. Se descargan desde Hugging Face y GitHub (modelo + etiquetas) y quedan guardados para usarlos sin conexión.")
+            visionPacks.forEach { p ->
+                Small("⬇ ${p.title} · ~${p.sizeMb} MB", Modifier.fillMaxWidth()) {
+                    app.models.startBatch(app.appScope, p.files.map { (u, n) -> u to n }, "")
+                }
+                Hint(p.note)
+            }
+            if (dl.running) {
+                Text(dl.name, fontSize = 13.sp)
+                if (dl.total > 0) LinearProgressIndicator(progress = { (dl.done.toFloat() / dl.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            } else if (dl.msg.isNotEmpty()) Hint(dl.msg)
         }
-        Panel("Modelo TFLite") {
-            Hint("Importa un clasificador de imágenes .tflite (plantas, setas, rocas, huellas…) y, junto a él, un .txt con las etiquetas del mismo nombre (p. ej. planta.tflite + planta.txt).")
+
+        Panel("Modelos instalados") {
+            if (models.isEmpty()) Hint("Ninguno todavía: descarga uno arriba o impórtalo.")
             models.forEach { m ->
-                Small((if (chosen == m.name) "✓ " else "") + m.name, Modifier.fillMaxWidth()) {
-                    classifier?.close()
-                    val base = m.name.substringBeforeLast('.')
-                    val labels = listOf("$base.txt", "$base.csv", "labels.txt", "labels.csv").map { app.models.file(it) }.firstOrNull { it.exists() }
-                    val c = TfliteClassifier(app.models.file(m.name), labels)
-                    val r = c.load()
-                    if (r.isSuccess) { classifier = c; chosen = m.name; msg = "Modelo listo" } else { classifier = null; msg = "Error: ${r.exceptionOrNull()?.message}" }
+                Small((if (chosen == m.name) "✓ " else "") + m.name, Modifier.fillMaxWidth()) { activate(m.name) }
+            }
+            Small("Importar archivos (modelo + etiquetas)") { picker.launch(arrayOf("*/*")) }
+            val c = classifier
+            if (c != null && c.isFloatInput) {
+                Text("Escala de entrada (cámbiala si los resultados salen absurdos):", fontSize = 12.sp)
+                Chips(InputScale.values().map { it.label }, scaleSel.label) { sel ->
+                    scaleSel = InputScale.values().first { it.label == sel }; c.scale = scaleSel
                 }
             }
-            Small("Importar modelo o etiquetas") { picker.launch(arrayOf("*/*")) }
-            RowSpace { Text("Normalizar a [-1, 1]", Modifier.weight(1f)); Switch(m11, { m11 = it; classifier?.minusOneToOne = it }) }
             if (msg.isNotEmpty()) Hint(msg)
         }
+
         NeedsCamera {
             if (classifier != null) Panel("Cámara") {
                 CameraView(Modifier.fillMaxWidth().height(260.dp), rgba = true) { img ->
@@ -252,16 +309,23 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
                     try {
                         if (now - last > 900) {
                             last = now
-                            val bmp: Bitmap = img.toBitmap()
+                            var bmp: Bitmap = img.toBitmap()
+                            val rot = img.imageInfo.rotationDegrees
+                            if (rot != 0) {
+                                val mtx = android.graphics.Matrix().apply { postRotate(rot.toFloat()) }
+                                bmp = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, mtx, true)
+                            }
                             preds = classifier?.classify(bmp, 3) ?: emptyList()
                         }
                     } catch (_: Exception) { } finally { img.close() }
                 }
+                Hint("Acércate, buena luz y la planta centrada. Prueba varias partes (hoja, flor, fruto).")
                 preds.forEach { Text("${it.label}  —  ${(it.score * 100).toInt()}%", fontSize = 16.sp, fontWeight = FontWeight.Medium) }
+                if (preds.isNotEmpty() && preds.first().score < 0.5f) Text("Confianza baja: no es fiable.", fontSize = 13.sp, color = Color(0xFFFFB300))
             }
         }
         Panel("Seguridad") {
-            Text("Nunca comas plantas, setas o frutos basándote solo en una identificación automática: confunde especies mortales con comestibles. Úsalo como pista, no como veredicto.", fontSize = 13.sp, color = Color(0xFFFF8A65))
+            Text("Nunca comas plantas, setas o frutos basándote solo en una identificación automática: confunde especies mortales con comestibles. Úsalo como pista, no como veredicto. El modelo siempre responde algo, aunque no sea una planta.", fontSize = 13.sp, color = Color(0xFFFF8A65))
         }
         Gap(12)
     }
