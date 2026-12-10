@@ -89,6 +89,24 @@ class ModelStore(private val context: Context) {
         }
     }
 
+    /** Descarga varios archivos seguidos (modelo + etiquetas + nombres). items = (url, nombre de archivo local). */
+    fun startBatch(scope: kotlinx.coroutines.CoroutineScope, items: List<Pair<String, String>>, token: String) {
+        if (dl.value.running) return
+        dl.value = DlState(items.firstOrNull()?.second ?: "", 0, -1, true, "Conectando…")
+        dlJob = scope.launch {
+            for ((idx, item) in items.withIndex()) {
+                val name = item.second
+                dl.value = DlState("$name (${idx + 1}/${items.size})", 0, -1, true, "")
+                val r = download(item.first, name, token) { d, t -> dl.value = DlState("$name (${idx + 1}/${items.size})", d, t, true, "") }
+                if (r.isFailure) {
+                    dl.value = DlState(name, 0, -1, false, "Error en $name: ${r.exceptionOrNull()?.message}")
+                    return@launch
+                }
+            }
+            dl.value = DlState("", 0, -1, false, "Descarga completa (${items.size} archivos). Ya puedes activarlo en Visión IA.")
+        }
+    }
+
     fun cancelDownload() {
         dlJob?.cancel()
         dl.value = DlState(dl.value.name, 0, -1, false, "Pausado (se reanuda al volver a pulsar descargar)")
