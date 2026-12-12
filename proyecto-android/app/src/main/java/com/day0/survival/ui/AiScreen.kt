@@ -104,13 +104,12 @@ fun AiScreen(vm: MainViewModel, nav: NavState) {
     }
 
     Page("IA local", null) {
-        Panel("Motor") {
-            Text(label, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-            if (label.contains("sin LLM")) Text("⚠ Ahora mismo NO hay modelo cargado: solo busco en las guías, sin memoria ni razonamiento." + (if (s.activeModel.isNotBlank()) " Se cargará ${s.activeModel} al enviar tu próxima pregunta." else " Carga uno en el gestor."), color = Color(0xFFFFB300), fontSize = 13.sp)
-            if (ai.loadedModel.isEmpty()) Hint("Sin modelo cargado: respondo con búsqueda inteligente en las guías offline. Carga un modelo (GGUF o MediaPipe .task/.bin) para respuestas redactadas.")
-            if (err.isNotEmpty()) Text("⚠ $err", color = Color(0xFFFF8A65), fontSize = 12.sp)
-            Small(if (showModels) "Ocultar gestor de modelos" else "Gestor de modelos") { showModels = !showModels; models = app.models.list() }
+        RowSpace {
+            Text(label, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Small(if (showModels) "✕ Cerrar" else "⚙ Modelos") { showModels = !showModels; models = app.models.list() }
         }
+        if (label.contains("sin LLM")) Text("⚠ Sin modelo cargado: solo busco en las guías (sin memoria ni razonamiento)." + (if (s.activeModel.isNotBlank()) " Se cargará ${s.activeModel} al preguntar." else " Pulsa «⚙ Modelos» para cargar uno."), color = Color(0xFFFFB300), fontSize = 12.sp)
+        if (err.isNotEmpty()) Text("⚠ $err", color = Color(0xFFFF8A65), fontSize = 12.sp)
 
         if (showModels) {
             Panel("Modelos instalados") {
