@@ -9,7 +9,7 @@ Paquete: `com.day0.survival`.
 - Navegación: brújula con declinación, GPS + navegación inercial (pasos + rumbo), puntos, tracks, "volver por aquí", GPX, cielo (sol/luna).
 - Altímetro híbrido (GPS Kalman + barómetro si existe) y meteorología (pronóstico descargado + manual + sensor).
 - IA local: RAG sobre guías offline (siempre disponible) + LLM local: MediaPipe (.task/.bin) y llama.cpp (GGUF, opcional).
-- Guías offline (94) con búsqueda BM25, modo guiado por voz (TTS + comandos de voz), metrónomo RCP, triaje START.
+- Guías offline (94), catálogo de especies con fichas (Wikipedia, GBIF, Duke) con búsqueda BM25, modo guiado por voz (TTS + comandos de voz), metrónomo RCP, triaje START.
 - Recursos: inventario con caducidades, autonomía agua/comida, listas, plantillas, calculadoras, huerto.
 - Visión: OCR y códigos de barras (ML Kit offline), clasificador TFLite importable, pulso por cámara (PPG).
 - Comunicaciones: malla BLE (24 bytes, TTL), malla UDP LAN, puente Meshtastic (TCP y BLE), SMS/webhook "señal fantasma", SOS completo.
