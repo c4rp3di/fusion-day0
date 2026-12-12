@@ -2,6 +2,7 @@ package com.day0.survival.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -41,5 +42,9 @@ private val RedNight = darkColorScheme(
 
 @Composable
 fun Day0Theme(red: Boolean, content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (red) RedNight else Dark, content = content)
+    val scheme = if (red) RedNight else Dark
+    MaterialTheme(colorScheme = scheme) {
+        // Surface fija el color de texto por defecto (sin ella, el texto suelto sale negro sobre fondo oscuro)
+        Surface(color = scheme.background, contentColor = scheme.onBackground, content = content)
+    }
 }
