@@ -113,6 +113,8 @@ fun Root(vm: MainViewModel, nav: NavState) {
                     Dest.GARDEN -> GardenScreen(vm, nav)
                     Dest.SETTINGS -> SettingsScreen(vm, nav)
                     Dest.GUIDE -> GuideReaderScreen(vm, nav)
+                    Dest.CATALOG -> CatalogScreen(vm, nav)
+                    Dest.SPECIES -> SpeciesScreen(vm, nav)
                     Dest.ONBOARD -> OnboardScreen(vm, nav)
                 }
                 if (nav.current != Dest.SOS && nav.current != Dest.ONBOARD) {
