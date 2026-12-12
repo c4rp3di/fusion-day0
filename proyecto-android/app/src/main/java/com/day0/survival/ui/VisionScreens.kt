@@ -229,6 +229,7 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
     var preds by remember { mutableStateOf<List<Prediction>>(emptyList()) }
     var msg by remember { mutableStateOf("") }
     var scaleSel by remember { mutableStateOf(InputScale.ZERO_ONE) }
+    var showMgr by remember { mutableStateOf(false) }
     var last by remember { mutableStateOf(0L) }
     val scope = rememberCoroutineScope()
     val s by vm.settings.collectAsStateWithLifecycle()
@@ -261,49 +262,61 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
             classifier = c; chosen = name; scaleSel = c.scale
             msg = "Modelo listo · entrada ${c.inputSize} · ${c.classCount} clases · " + (if (labels == null) "⚠ sin etiquetas (se mostrarán números)" else "etiquetas: ${labels.name}")
             preds = emptyList()
+            showMgr = false
         } else {
             classifier = null
             val e = r.exceptionOrNull()?.message ?: ""
-            msg = "Error: $e" + if (e.contains("Didn't find op") || e.contains("version")) "\n→ Este modelo es más nuevo que el motor TFLite de la app. Usa uno de los modelos de la lista de arriba." else ""
+            msg = "Error: $e" + if (e.contains("Didn't find op") || e.contains("version")) "\n→ Este modelo es más nuevo que el motor TFLite de la app. Usa uno de los modelos de la lista de descargas." else ""
         }
     }
 
     Page("Visión IA", { nav.back() }) {
+        RowSpace {
+            Small(if (showMgr) "✕ Cerrar" else "⚙ Modelos", Modifier.weight(1f)) { showMgr = !showMgr }
+            Small("📖 Catálogos", Modifier.weight(1f)) { nav.go(Dest.CATALOG) }
+        }
         if (!s.mode.visionAllowed) Panel("Modo ${s.mode.label}", Color(0xFFFFB300)) { Text("La visión está desaconsejada en este modo para ahorrar batería. Puedes usarla igualmente.", fontSize = 13.sp) }
 
-        Panel("Descargar modelos de identificación") {
-            Hint("Con wifi. Se descargan desde Hugging Face y GitHub (modelo + etiquetas) y quedan guardados para usarlos sin conexión.")
-            visionPacks.forEach { p ->
-                Small("⬇ ${p.title} · ~${p.sizeMb} MB", Modifier.fillMaxWidth()) {
-                    app.models.startBatch(app.appScope, p.files.map { (u, n) -> u to n }, "")
+        if (showMgr) {
+            Panel("Descargar modelos de identificación") {
+                Hint("Con wifi. Se descargan desde Hugging Face y GitHub (modelo + etiquetas) y quedan guardados para usarlos sin conexión.")
+                visionPacks.forEach { p ->
+                    Small("⬇ ${p.title} · ~${p.sizeMb} MB", Modifier.fillMaxWidth()) {
+                        app.models.startBatch(app.appScope, p.files.map { (u, n) -> u to n }, "")
+                    }
+                    Hint(p.note)
                 }
-                Hint(p.note)
+                if (dl.running) {
+                    Text(dl.name, fontSize = 13.sp)
+                    if (dl.total > 0) LinearProgressIndicator(progress = { (dl.done.toFloat() / dl.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                } else if (dl.msg.isNotEmpty()) Hint(dl.msg)
             }
-            if (dl.running) {
-                Text(dl.name, fontSize = 13.sp)
-                if (dl.total > 0) LinearProgressIndicator(progress = { (dl.done.toFloat() / dl.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            } else if (dl.msg.isNotEmpty()) Hint(dl.msg)
-        }
-
-        Panel("Modelos instalados") {
-            if (models.isEmpty()) Hint("Ninguno todavía: descarga uno arriba o impórtalo.")
-            models.forEach { m ->
-                Small((if (chosen == m.name) "✓ " else "") + m.name, Modifier.fillMaxWidth()) { activate(m.name) }
-            }
-            Small("Importar archivos (modelo + etiquetas)") { picker.launch(arrayOf("*/*")) }
-            val c = classifier
-            if (c != null && c.isFloatInput) {
-                Text("Escala de entrada (cámbiala si los resultados salen absurdos):", fontSize = 12.sp)
-                Chips(InputScale.values().map { it.label }, scaleSel.label) { sel ->
-                    scaleSel = InputScale.values().first { it.label == sel }; c.scale = scaleSel
+            Panel("Modelos instalados") {
+                if (models.isEmpty()) Hint("Ninguno todavía: descarga uno arriba o impórtalo.")
+                models.forEach { m -> Small((if (chosen == m.name) "✓ " else "") + m.name, Modifier.fillMaxWidth()) { activate(m.name) } }
+                Small("Importar archivos (modelo + etiquetas)") { picker.launch(arrayOf("*/*")) }
+                val c = classifier
+                if (c != null && c.isFloatInput) {
+                    Text("Escala de entrada (cámbiala si los resultados salen absurdos):", fontSize = 12.sp)
+                    Chips(InputScale.values().map { it.label }, scaleSel.label) { sel ->
+                        scaleSel = InputScale.values().first { it.label == sel }; c.scale = scaleSel
+                    }
                 }
             }
-            if (msg.isNotEmpty()) Hint(msg)
         }
+        if (msg.isNotEmpty()) Hint(msg)
 
-        NeedsCamera {
-            if (classifier != null) Panel("Cámara") {
+        val clf = classifier
+        if (clf == null) {
+            Panel("Elige qué quieres identificar") {
+                if (models.isEmpty()) Text("Aún no hay modelos. Pulsa «⚙ Modelos» y descarga uno (Iris 9 para plantas).", fontSize = 14.sp)
+                else {
+                    models.forEach { m -> Big((groupEmoji(groupOfModel(m.name))) + " " + groupOfModel(m.name) + "  ·  " + m.name) { activate(m.name) } }
+                }
+            }
+        } else NeedsCamera {
+            Panel(groupEmoji(groupOfModel(chosen)) + " " + chosen) {
                 CameraView(Modifier.fillMaxWidth().height(260.dp), rgba = true) { img ->
                     val now = System.currentTimeMillis()
                     try {
@@ -315,12 +328,18 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
                                 val mtx = android.graphics.Matrix().apply { postRotate(rot.toFloat()) }
                                 bmp = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, mtx, true)
                             }
-                            preds = classifier?.classify(bmp, 3) ?: emptyList()
+                            preds = classifier?.classify(bmp, 4) ?: emptyList()
                         }
                     } catch (_: Exception) { } finally { img.close() }
                 }
-                Hint("Acércate, buena luz y la planta centrada. Prueba varias partes (hoja, flor, fruto).")
-                preds.forEach { Text("${it.label}  —  ${(it.score * 100).toInt()}%", fontSize = 16.sp, fontWeight = FontWeight.Medium) }
+                Hint("Acércate, buena luz y la planta centrada. Prueba varias partes (hoja, flor, fruto). Toca un resultado para ver su ficha.")
+                preds.forEach { p ->
+                    val sci = sciFromLabel(p.label)
+                    val haz = com.day0.survival.data.Hazards.check(sci)
+                    Small((if (haz != null) "⚠ " else "") + "${p.label}  —  ${(p.score * 100).toInt()}%  ›", Modifier.fillMaxWidth()) {
+                        nav.go(Dest.SPECIES, sci + "|" + groupOfModel(chosen))
+                    }
+                }
                 if (preds.isNotEmpty() && preds.first().score < 0.5f) Text("Confianza baja: no es fiable.", fontSize = 13.sp, color = Color(0xFFFFB300))
             }
         }
@@ -330,3 +349,5 @@ fun VisionScreen(vm: MainViewModel, nav: NavState) {
         Gap(12)
     }
 }
+
+private fun groupEmoji(g: String) = when (g) { "Plantas" -> "🌿"; "Setas" -> "🍄"; "Reptiles" -> "🐍"; "Insectos" -> "🐞"; else -> "🕷️" }
