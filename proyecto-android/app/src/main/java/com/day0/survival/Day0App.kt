@@ -56,6 +56,9 @@ class Day0App : Application() {
     lateinit var alertEngine: AlertEngine
     lateinit var speaker: Speaker
     lateinit var metronome: Metronome
+    lateinit var catalog: com.day0.survival.data.CatalogStore
+    lateinit var catalogBuilder: com.day0.survival.data.CatalogBuilder
+    lateinit var duke: com.day0.survival.data.DukeStore
 
     val settings = MutableStateFlow(Settings())
     val sosState = MutableStateFlow(SosState.IDLE)
@@ -77,6 +80,9 @@ class Day0App : Application() {
         speaker = Speaker(this)
         metronome = Metronome(this)
         alertEngine = AlertEngine(db)
+        catalog = com.day0.survival.data.CatalogStore(this)
+        catalogBuilder = com.day0.survival.data.CatalogBuilder(catalog, appScope)
+        duke = com.day0.survival.data.DukeStore(this, catalog)
 
         router = MeshRouter(db, appScope) { settings.value.nodeId }
         ble = BleMesh(this, router)
