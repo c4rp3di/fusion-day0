@@ -19,7 +19,7 @@ import com.day0.survival.vm.MainViewModel
 fun MoreScreen(vm: MainViewModel, nav: NavState) {
     val groups = listOf(
         "Salud" to listOf(Dest.FIRSTAID, Dest.HEALTH, Dest.HEART),
-        "Orientación" to listOf(Dest.ALTWX, Dest.VISION, Dest.SCANNER),
+        "Orientación" to listOf(Dest.ALTWX, Dest.VISION, Dest.CATALOG, Dest.SCANNER),
         "Supervivencia prolongada" to listOf(Dest.RESOURCES, Dest.GARDEN, Dest.TOOLS, Dest.ENERGY),
         "Comunicación y personas" to listOf(Dest.COMMS, Dest.PLAN, Dest.SOS),
         "Registro y seguridad" to listOf(Dest.JOURNAL, Dest.VAULT, Dest.SETTINGS)
