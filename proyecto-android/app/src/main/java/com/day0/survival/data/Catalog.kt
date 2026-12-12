@@ -404,68 +404,54 @@ class DukeStore(context: Context, private val store: CatalogStore) {
                 progress.value = "Descargando base Duke (dominio público)…"
                 val zip = File(cache, "duke.zip")
                 Net.download("https://ndownloader.figshare.com/files/43363335", zip) { d, t -> progress.value = "Descargando Duke… ${d / 1_048_576} MB" + if (t > 0) " de ${t / 1_048_576}" else "" }
-                progress.value = "Analizando tablas…"
-                val tax = HashMap<String, String>()                       // id -> nombre científico
-                val uses = HashMap<String, LinkedHashSet<String>>()       // id -> usos
-                val report = StringBuilder()
+                progress.value = "Analizando ETHNOBOT.csv…"
+                val uses = HashMap<String, LinkedHashSet<String>>()
+                var headerInfo = "ETHNOBOT.csv no encontrado en el ZIP"
                 ZipInputStream(FileInputStream(zip)).use { zis ->
                     while (true) {
                         val e = zis.nextEntry ?: break
                         val name = e.name.substringAfterLast('/')
-                        if (e.isDirectory || !name.lowercase().endsWith(".csv")) continue
+                        if (e.isDirectory || name.uppercase() != "ETHNOBOT.CSV") continue
                         val rd = InputStreamReader(zis, Charsets.UTF_8)
-                        var header: List<String>? = null
-                        var idCol = -1; var taxCols = listOf<Int>(); var useCols = listOf<Int>()
-                        var kind = ""
-                        val up = name.uppercase()
+                        var hdr = false
+                        var gi = -1; var si = -1; var ai = -1; var ei = -1; var ci = -1
                         Csv.parse(rd) { row ->
-                            if (header == null) {
-                                val h = row.map { it.trim().trim('"').uppercase() }
-                                header = h
-                                report.append(name).append(": ").append(h.take(14).joinToString(",")).append("\n")
-                                idCol = h.indexOfFirst { it == "FNFNUM" }.let { if (it >= 0) it else h.indexOfFirst { c -> c.endsWith("NUM") || c == "ID" } }
-                                val tIdx = h.indexOfFirst { it == "TAXON" || it == "SPECIES_NAME" || it == "SCIENTIFIC_NAME" || it == "LATIN" }
-                                val gIdx = h.indexOf("GENUS"); val sIdx = h.indexOf("SPECIES")
-                                if (idCol >= 0 && (tIdx >= 0 || (gIdx >= 0 && sIdx >= 0)) && !up.contains("ETHNO")) {
-                                    kind = "tax"; taxCols = if (tIdx >= 0) listOf(tIdx) else listOf(gIdx, sIdx)
-                                } else if (idCol >= 0 && up.contains("ETHNO")) {
-                                    kind = "use"
-                                    val bad = Regex("REF|CITATION|AUTHOR|DATE|PAGE|NUM|^ID|MEMO|COMMENT")
-                                    useCols = h.indices.filter { it != idCol && !bad.containsMatchIn(h[it]) }
-                                }
-                                kind != ""
+                            if (!hdr) {
+                                hdr = true
+                                val h = row.map { it.trim('\uFEFF', '"', ' ').uppercase() }
+                                headerInfo = "Columnas de ETHNOBOT.csv: " + h.joinToString(",")
+                                gi = h.indexOf("GENUS"); si = h.indexOf("SPECIES"); ai = h.indexOf("ACTIVITY")
+                                ei = h.indexOf("ETHNO"); ci = h.indexOf("COUNTRY")
+                                gi >= 0 && si >= 0 && ei >= 0
                             } else {
-                                if (idCol in row.indices) {
-                                    val id = row[idCol].trim()
-                                    if (kind == "tax" && id.isNotEmpty()) {
-                                        val n = taxCols.joinToString(" ") { c -> row.getOrElse(c) { "" }.trim() }.trim()
-                                        if (n.contains(' ')) tax[id] = n.lowercase().split(' ').take(2).joinToString(" ")
-                                    } else if (kind == "use" && id.isNotEmpty()) {
-                                        val s = useCols.map { c -> row.getOrElse(c) { "" }.trim() }.filter { it.isNotEmpty() && !it.all { ch -> ch.isDigit() } }
-                                            .joinToString(" · ").take(160)
-                                        if (s.length > 2) {
-                                            val set = uses.getOrPut(id) { LinkedHashSet() }
-                                            if (set.size < 30) set.add(s)
-                                        }
+                                val g = row.getOrElse(gi) { "" }.trim()
+                                val sp = row.getOrElse(si) { "" }.trim()
+                                if (g.isNotEmpty() && sp.isNotEmpty() && !sp.equals("spp.", true) && !sp.equals("sp.", true)) {
+                                    val act = if (ai >= 0) row.getOrElse(ai) { "" }.trim() else ""
+                                    val eth = row.getOrElse(ei) { "" }.trim()
+                                    val country = if (ci >= 0) row.getOrElse(ci) { "" }.trim() else ""
+                                    var text = listOf(act, eth).filter { it.isNotEmpty() }.joinToString(": ")
+                                    if (country.isNotEmpty()) text += " ($country)"
+                                    if (text.length > 2) {
+                                        val set = uses.getOrPut((g + " " + sp).lowercase()) { LinkedHashSet() }
+                                        if (set.size < 30) set.add(text.take(180))
                                     }
                                 }
                                 true
                             }
                         }
+                        break
                     }
                 }
                 zip.delete()
-                if (tax.isEmpty() || uses.isEmpty()) {
-                    progress.value = "No reconozco el formato de las tablas de Duke (taxonomía=${tax.size}, usos=${uses.size}). Columnas detectadas:\n" + report.toString().take(1500)
+                if (uses.isEmpty()) {
+                    progress.value = "No he podido leer usos de Duke. $headerInfo"
                 } else {
-                    val out = StringBuilder(); var n = 0
-                    for ((id, u) in uses) {
-                        val sci = tax[id] ?: continue
-                        out.append(sci).append('\t').append(u.joinToString("§").replace('\t', ' ').replace('\n', ' ')).append('\n'); n++
-                    }
+                    val out = StringBuilder()
+                    for ((sci, u) in uses) out.append(sci).append('\t').append(u.joinToString("§").replace('\t', ' ').replace('\n', ' ')).append('\n')
                     file.writeText(out.toString())
                     map = null
-                    progress.value = "Duke importado: usos de $n plantas."
+                    progress.value = "Duke importado: usos de ${uses.size} especies."
                 }
             } catch (e: Exception) {
                 progress.value = "Error con Duke: ${e.message}"
