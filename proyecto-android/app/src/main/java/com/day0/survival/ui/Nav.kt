@@ -27,6 +27,8 @@ enum class Dest(val id: String, val title: String, val emoji: String, val top: B
     TOOLS("tools", "Calculadoras", "🧮"),
     GARDEN("garden", "Huerto y largo plazo", "🌱"),
     CATALOG("catalog", "Catálogos de especies", "📖"),
+    LIBRARY("library", "Biblioteca offline", "🗄️"),
+    PDF("pdf", "Lector de PDF", "📄"),
     SPECIES("species", "Ficha de especie", "🌿"),
     SETTINGS("settings", "Ajustes", "⚙️"),
     GUIDE("guide", "Guía", "📖"),
