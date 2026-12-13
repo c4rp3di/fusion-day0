@@ -13,6 +13,7 @@ Paquete: `com.day0.survival`.
 - Recursos: inventario con caducidades, autonomía agua/comida, listas, plantillas, calculadoras, huerto.
 - Visión: OCR y códigos de barras (ML Kit offline), clasificador TFLite importable, pulso por cámara (PPG).
 - Comunicaciones: malla BLE (24 bytes, TTL), malla UDP LAN, puente Meshtastic (TCP y BLE), SMS/webhook "señal fantasma", SOS completo.
+- Biblioteca offline de manuales en PDF (supervivencia, salud, oficios, conservas) con visor integrado y opción de añadir los tuyos.
 - Energía, Bóveda cifrada (PBKDF2 + AES-GCM), Bitácora, Ajustes, copia de seguridad JSON.
 
 ## Activar llama.cpp (GGUF)
