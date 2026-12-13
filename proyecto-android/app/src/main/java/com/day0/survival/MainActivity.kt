@@ -114,6 +114,8 @@ fun Root(vm: MainViewModel, nav: NavState) {
                     Dest.SETTINGS -> SettingsScreen(vm, nav)
                     Dest.GUIDE -> GuideReaderScreen(vm, nav)
                     Dest.CATALOG -> CatalogScreen(vm, nav)
+                    Dest.LIBRARY -> LibraryScreen(vm, nav)
+                    Dest.PDF -> PdfViewerScreen(vm, nav)
                     Dest.SPECIES -> SpeciesScreen(vm, nav)
                     Dest.ONBOARD -> OnboardScreen(vm, nav)
                 }
