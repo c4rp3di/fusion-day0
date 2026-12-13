@@ -50,6 +50,7 @@ fun GuidesScreen(vm: MainViewModel, nav: NavState) {
     var cat by remember { mutableStateOf("Todas") }
     val cats = remember { listOf("Todas") + Kb.categories }
     Page("Guías offline", null) {
+        Small("🗄️ Biblioteca de manuales en PDF (oficios, supervivencia, salud)", Modifier.fillMaxWidth()) { nav.go(Dest.LIBRARY) }
         Field(q, { q = it }, "Buscar (agua, fractura, fuego, radio…)")
         if (q.isBlank()) {
             Chips(cats, cat) { cat = it }
